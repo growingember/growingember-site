@@ -68,8 +68,14 @@ import { url } from '../lib/url';
     text-align: left !important;
     margin: 0.5rem 0 0 !important;
   }
+  .kit-form :global(.formkit-form[data-uid] .formkit-alert:empty) { display: none !important; }
+  .kit-form :global(.formkit-form[data-uid] .formkit-fields) { margin-top: 0 !important; }
   .kit-form :global(.formkit-form[data-uid] .formkit-powered-by-convertkit-container) {
     justify-content: flex-start !important;
+    text-align: left !important;
     margin: 0.75rem 0 0 !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-powered-by-convertkit) {
+    margin: 0 !important;
   }
 </style>

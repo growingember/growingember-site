@@ -12,5 +12,8 @@ const entries = await getEntries();
 </Base>
 
 <style>
-  .lead { color: var(--muted); margin-bottom: 2rem; }
+  .lead { font-size: 1.25rem; color: var(--muted); margin-bottom: 2rem; }
+  @media (max-width: 34rem) {
+    .lead { font-size: 1.125rem; }
+  }
 </style>
