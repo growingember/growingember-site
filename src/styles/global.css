@@ -1,0 +1,114 @@
+@import '@fontsource-variable/literata/opsz.css';
+@import '@fontsource-variable/literata/opsz-italic.css';
+@import '@fontsource/atkinson-hyperlegible-next/400.css';
+@import '@fontsource/atkinson-hyperlegible-next/700.css';
+
+:root {
+  --paper: #f8f9fb;
+  --ink: #1c2333;
+  --muted: #5b6475;
+  --line: #dde1e8;
+  --ember: #c2410c;
+  --ember-deep: #9a3412;
+  --amber: #f59e0b;
+  --panel: #1c2333;
+
+  --serif: 'Literata Variable', Georgia, serif;
+  --sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+
+  --measure: 40rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  font-optical-sizing: auto;
+}
+
+.wrap {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Type scale */
+h1, h2, h3 {
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1 { font-size: 2.375rem; margin: 0 0 1rem; }
+h2 { font-size: 1.5rem; margin: 2.75rem 0 0.75rem; }
+h3 { font-size: 1.1875rem; margin: 2rem 0 0.5rem; }
+p, ul, ol { margin: 0 0 1.25rem; }
+
+@media (max-width: 34rem) {
+  body { font-size: 1.0625rem; }
+  h1 { font-size: 1.875rem; }
+  h2 { font-size: 1.3125rem; }
+}
+
+a {
+  color: var(--ember);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { color: var(--ember-deep); text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.ui {
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.meta {
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem; }
+
+/* Long-form entry text */
+.prose h2 { padding-top: 0.25rem; }
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--amber);
+  color: var(--muted);
+}
+.prose code {
+  font-size: 0.9em;
+  background: #eceff4;
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+.prose img { max-width: 100%; height: auto; }

@@ -1,14 +1,52 @@
 ---
+import Base from '../layouts/Base.astro';
+import StatusWindow from '../components/StatusWindow.astro';
+import EntryList from '../components/EntryList.astro';
+import Subscribe from '../components/Subscribe.astro';
+import { getEntries } from '../lib/entries';
+
+const entries = await getEntries();
+const level = entries.filter((e) => !e.data.draft).length;
+const latest = entries.slice(0, 5);
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Growing Ember</title>
-  </head>
-  <body>
-    <h1>Growing Ember</h1>
-    <p>A regular person with a 9-to-5 and no coding background, documenting how I build an AI business on the side.</p>
-    <p>(Site under construction. Step 1 is working!)</p>
-  </body>
-</html>
+<Base>
+  <section class="intro">
+    <h1>A regular person with a 9-to-5 and no coding background, building an AI business on the side.</h1>
+    <p class="lead">
+      This is my journal of how it goes, written every weekend and published every Monday morning,
+      so you can follow along and do the same.
+    </p>
+  </section>
+
+  <StatusWindow level={level} />
+
+  <section aria-labelledby="latest-title">
+    <h2 id="latest-title">Latest entries</h2>
+    <EntryList entries={latest} />
+    {entries.length > latest.length && (
+      <p class="ui all"><a href="/journal/">All entries</a></p>
+    )}
+  </section>
+
+  <Subscribe />
+</Base>
+
+<style>
+  .intro h1 {
+    font-size: 2.625rem;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    max-width: 20ch;
+  }
+  .lead {
+    font-size: 1.25rem;
+    color: var(--muted);
+    max-width: 34rem;
+  }
+  .all { margin-top: 1rem; }
+  @media (max-width: 34rem) {
+    .intro h1 { font-size: 2rem; }
+    .lead { font-size: 1.125rem; }
+  }
+</style>

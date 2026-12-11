@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { getEntries, formatDate } from '../../lib/entries';
+
+export async function getStaticPaths() {
+  const entries = await getEntries();
+  // entries are newest first, so the "newer" one sits just before in the list
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, newer: entries[i - 1], older: entries[i + 1] },
+  }));
+}
+
+const { entry, newer, older } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} description={entry.data.summary}>
+  <article>
+    <header class="entry-head">
+      <p class="meta">
+        <time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDate(entry.data.date)}</time>
+        {entry.data.tags.length > 0 && <span>Tagged {entry.data.tags.join(', ')}</span>}
+      </p>
+      <h1>{entry.data.title}</h1>
+      {entry.data.draft && (
+        <p class="ui draft">Draft: only visible on your computer. Set <code>draft: false</code> to publish.</p>
+      )}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  {(newer || older) && (
+    <nav class="pager ui" aria-label="More entries">
+      {older ? <a href={`/journal/${older.id}/`}>Previous: {older.data.title}</a> : <span></span>}
+      {newer && <a href={`/journal/${newer.id}/`}>Next: {newer.data.title}</a>}
+    </nav>
+  )}
+
+  <Subscribe />
+</Base>
+
+<style>
+  .entry-head { margin-bottom: 2rem; }
+  .entry-head .meta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.5rem; }
+  .draft {
+    color: var(--ember-deep);
+    background: #fdecd3;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .pager a:last-child { text-align: right; }
+</style>

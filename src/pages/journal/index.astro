@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntryList from '../../components/EntryList.astro';
+import { getEntries } from '../../lib/entries';
+
+const entries = await getEntries();
+---
+<Base title="Journal" description="Every Growing Ember journal entry, newest first.">
+  <h1>Journal</h1>
+  <p class="lead">Every entry, newest first. A new one goes up every Monday.</p>
+  <EntryList entries={entries} />
+</Base>
+
+<style>
+  .lead { color: var(--muted); margin-bottom: 2rem; }
+</style>
