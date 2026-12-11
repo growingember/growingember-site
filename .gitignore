@@ -1,0 +1,18 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# secrets: never commit these
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
