@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import type { CollectionEntry } from 'astro:content';
 import { formatDate } from '../lib/entries';
 
@@ -9,7 +10,7 @@ const { entries } = Astro.props;
 ---
 {entries.length === 0 ? (
   <p class="empty">
-    The first entry goes up on a Monday soon. <a href="/subscribe/">Subscribe</a> to get it by email.
+    The first entry goes up on a Monday soon. <a href={url("/subscribe/")}>Subscribe</a> to get it by email.
   </p>
 ) : (
   <ol class="entries">
@@ -19,7 +20,7 @@ const { entries } = Astro.props;
           <time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDate(entry.data.date)}</time>
           {entry.data.draft && <span class="draft">Draft, only visible on your computer</span>}
         </p>
-        <h3><a href={`/journal/${entry.id}/`}>{entry.data.title}</a></h3>
+        <h3><a href={url(`/journal/${entry.id}/`)}>{entry.data.title}</a></h3>
         <p class="summary">{entry.data.summary}</p>
       </li>
     ))}

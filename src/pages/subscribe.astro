@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Subscribe from '../components/Subscribe.astro';
 ---
@@ -6,7 +7,7 @@ import Subscribe from '../components/Subscribe.astro';
   <h1>Subscribe</h1>
   <p>
     A new entry goes up every Monday morning. Get it by email, or add the
-    <a href="/rss.xml">RSS feed</a> to your feed reader.
+    <a href={url("/rss.xml")}>RSS feed</a> to your feed reader.
   </p>
   <Subscribe />
 </Base>

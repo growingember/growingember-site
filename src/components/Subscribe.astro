@@ -1,11 +1,12 @@
 ---
+import { url } from '../lib/url';
 // Newsletter signup. The Kit (ConvertKit) form embed code replaces the placeholder paragraph below.
 ---
 <section class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
   <h2 id="subscribe-title">Get each entry by email</h2>
   <p>One email every Monday with the new entry. Nothing else.</p>
   <p class="ui placeholder">
-    The email signup opens soon. Until then, you can follow along with the <a href="/rss.xml">RSS feed</a>.
+    The email signup opens soon. Until then, you can follow along with the <a href={url("/rss.xml")}>RSS feed</a>.
   </p>
 </section>
 
