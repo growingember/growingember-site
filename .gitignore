@@ -16,3 +16,7 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# private notes: stay on this computer only
+CLAUDE.md
+PROGRESS.md
