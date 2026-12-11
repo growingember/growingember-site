@@ -4,9 +4,21 @@ import Base from '../layouts/Base.astro';
 import Subscribe from '../components/Subscribe.astro';
 ---
 <Base title="Subscribe" description="Get each Growing Ember entry by email or RSS.">
-  <h1>Subscribe</h1>
-  <p>
-    A new entry goes up every Monday morning. Get it by email, or add the <a href={url("/rss.xml")}>RSS feed</a> to your feed reader.
-  </p>
-  <Subscribe />
+  <div class="wrap page">
+    <div class="read">
+      <p class="label pill">Join the quest log</p>
+      <h1>Subscribe</h1>
+      <p class="lead">
+        A new entry goes up every Monday morning. Get it by email, or add the <a href={url("/rss.xml")}>RSS feed</a> to your feed reader.
+      </p>
+      <Subscribe />
+    </div>
+  </div>
 </Base>
+
+<style>
+  .page { padding-top: 3.5rem; }
+  .pill { margin: 0 0 1.25rem; }
+  h1 { margin-bottom: 1rem; }
+  .page :global(.subscribe) { margin-top: 2.5rem; }
+</style>

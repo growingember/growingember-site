@@ -1,129 +1,165 @@
-@import '@fontsource-variable/literata/opsz.css';
-@import '@fontsource-variable/literata/opsz-italic.css';
-@import '@fontsource/atkinson-hyperlegible-next/400.css';
-@import '@fontsource/atkinson-hyperlegible-next/700.css';
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource-variable/figtree/index.css';
+@import '@fontsource-variable/figtree/wght-italic.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
 
 :root {
-  --paper: #f8f9fb;
-  --ink: #1c2333;
-  --muted: #5b6475;
-  --line: #dde1e8;
-  --ember: #c2410c;
-  --ember-deep: #9a3412;
-  --amber: #f59e0b;
-  --panel: #1c2333;
+  /* Colors, taken from the old Growing Ember site */
+  --paper: #f3f5f2;       /* off-white page */
+  --card: #ffffff;
+  --ink: #12151a;         /* outlines, shadows, text */
+  --muted: #59616b;
+  --orange: #ff5a1f;      /* fills, buttons, labels on dark */
+  --orange-text: #c2410c; /* orange for small text on light backgrounds (readable) */
+  --leaf: #4d7a2e;        /* brand-quest label */
+  --line: #d6dad4;
 
-  --serif: 'Literata Variable', Georgia, serif;
-  --sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  /* Type */
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --body: 'Figtree Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-  --measure: 40rem;
+  /* Shape */
+  --border: 2px solid var(--ink);
+  --radius: 10px;
+  --shadow: 6px 6px 0 var(--ink);
+
+  --page: 68rem;  /* wide pages (home) */
+  --read: 40rem;  /* reading column */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html {
-  font-size: 100%;
-  -webkit-text-size-adjust: 100%;
-}
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.1875rem;
+  font-family: var(--body);
+  font-size: 1.125rem;
   line-height: 1.7;
-  font-optical-sizing: auto;
 }
 
 .wrap {
-  max-width: var(--measure);
+  max-width: var(--page);
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1.5rem;
 }
+.read { max-width: var(--read); }
 
-/* Type scale */
+/* Headlines: chunky, tight */
 h1, h2, h3 {
-  line-height: 1.2;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-wrap: balance;
+  margin: 0;
 }
-h1 { font-size: 2.375rem; margin: 0 0 1.25rem; }
-h2 { font-size: 1.5rem; margin: 2.75rem 0 0.75rem; }
-h3 { font-size: 1.1875rem; margin: 2rem 0 0.5rem; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); }
+h2 { font-size: clamp(1.875rem, 3.5vw, 2.5rem); }
+h3 { font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.2; }
+
 p, ul, ol { margin: 0 0 1.25rem; }
 p, li { text-wrap: pretty; }
 
-::selection { background: #fde2b8; color: var(--ink); }
-
-/* Opening paragraph of a page, one step up in size */
-.lead {
-  font-size: 1.375rem;
-  line-height: 1.55;
-}
-@media (max-width: 34rem) {
-  .lead { font-size: 1.1875rem; }
-}
-
-/* Keeps short phrases like "9-to-5" from splitting across lines */
-.nowrap { white-space: nowrap; }
-
-@media (max-width: 34rem) {
-  body { font-size: 1.0625rem; }
-  h1 { font-size: 1.875rem; }
-  h2 { font-size: 1.3125rem; }
-}
-
 a {
-  color: var(--ember);
-  text-decoration-thickness: 1px;
+  color: var(--orange-text);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
 }
-a:hover { color: var(--ember-deep); text-decoration-thickness: 2px; }
+a:hover { color: var(--ink); text-decoration-color: var(--orange); }
 
 :focus-visible {
-  outline: 3px solid var(--amber);
+  outline: 3px solid var(--orange);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
-.ui {
-  font-family: var(--sans);
-  font-size: 0.9375rem;
-  line-height: 1.5;
+::selection { background: #ffc9b3; color: var(--ink); }
+
+/* Small monospace uppercase label, e.g. MAIN QUEST */
+.label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
 }
 
-.meta {
-  font-family: var(--sans);
-  font-size: 0.9375rem;
+/* Outlined pill label, e.g. LEVEL 1 · LEVEL UP IN PUBLIC */
+.pill {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  background: var(--card);
+  border: var(--border);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Outlined card with hard offset shadow */
+.card {
+  background: var(--card);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.lead {
+  font-size: 1.25rem;
+  line-height: 1.6;
   color: var(--muted);
 }
 
-.skip {
-  position: absolute;
-  left: -999px;
-}
-.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem; }
+.nowrap { white-space: nowrap; }
 
-/* Long-form entry text */
-.prose h2 { padding-top: 0.25rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--card); padding: 0.5rem; z-index: 10; }
+
+@media (max-width: 40rem) {
+  :root { --shadow: 4px 4px 0 var(--ink); }
+  body { font-size: 1.0625rem; }
+  .lead { font-size: 1.125rem; }
+  .wrap { padding-inline: 1.25rem; }
+}
+
+/* Long-form journal text: plain and comfortable, no boxes */
+.prose {
+  font-size: 1.1875rem;
+  line-height: 1.8;
+}
+.prose h2 {
+  font-size: 1.625rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 2.75rem 0 0.75rem;
+}
+.prose h3 { margin: 2rem 0 0.5rem; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+.prose li { margin-bottom: 0.4rem; }
 .prose blockquote {
-  margin: 1.5rem 0;
+  margin: 1.75rem 0;
   padding-left: 1.25rem;
-  border-left: 3px solid var(--amber);
+  border-left: 4px solid var(--orange);
   color: var(--muted);
 }
 .prose code {
-  font-size: 0.9em;
-  background: #eceff4;
-  padding: 0.1em 0.3em;
-  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: #e6e9e4;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
 }
 .prose pre {
   overflow-x: auto;
   padding: 1rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.875rem;
 }
-.prose img { max-width: 100%; height: auto; }
+.prose img { max-width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 40rem) {
+  .prose { font-size: 1.0625rem; }
+  .prose h2 { font-size: 1.375rem; }
+}

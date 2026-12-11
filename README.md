@@ -49,18 +49,18 @@ Built with [Astro](https://astro.build), stored on GitHub, published free by Git
 
 Or simply tell Claude Code: "publish this week's entry" and paste the text.
 
-## Updating the status window
+## Updating the quests
 
-The panel on the home page reads from `src/data/status.ts`. Change the quest, the percentage and the next milestone there whenever things move. The level counts up by itself: one level per published entry.
+The home page's dark "Current quest" panel and the "Active quests" cards read from `src/data/status.ts`. Change the quest names, the percentage and the next milestone there whenever things move. The level counts by itself: level 1 to start, plus one per published entry.
 
 ## Where things are
 
 | What | File |
 |---|---|
 | Journal entries | `src/content/journal/*.md` |
-| Status window values | `src/data/status.ts` |
+| Quests and progress | `src/data/status.ts` |
 | About page | `src/pages/about.astro` |
-| Newsletter box | `src/components/Subscribe.astro` |
+| Newsletter form (Kit) | `src/components/KitForm.astro` |
 | Colors and fonts | `src/styles/global.css` |
 | Header, menu, footer | `src/layouts/Base.astro` |
 | Automatic publishing | `.github/workflows/deploy.yml` |

@@ -3,51 +3,146 @@ import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import StatusWindow from '../components/StatusWindow.astro';
 import EntryList from '../components/EntryList.astro';
-import Subscribe from '../components/Subscribe.astro';
+import KitForm from '../components/KitForm.astro';
 import { getEntries } from '../lib/entries';
+import { status } from '../data/status';
 
 const entries = await getEntries();
-const level = entries.filter((e) => !e.data.draft).length;
-const latest = entries.slice(0, 5);
+const published = entries.filter((e) => !e.data.draft).length;
+const level = published + 1;
+const latest = entries.slice(0, 3);
+
+const steps = [
+  {
+    title: 'Every week, one rep.',
+    text: 'I build something or learn something, then write up what happened here and in the Monday email.',
+  },
+  {
+    title: 'The fails count too.',
+    text: 'A boss I lose to gets posted the same as a win. That’s the deal.',
+  },
+];
 ---
 <Base>
-  <section class="intro">
-    <h1>A regular person with a <span class="nowrap">9-to-5</span> and no coding background, building an AI business on the side.</h1>
-    <p class="lead">
-      This is my journal of how it goes, written every weekend and published every Monday morning,
-      so you can follow along and do the same.
-    </p>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="label pill">Level {level} · Level up in public</p>
+      <h1>No CS degree. Building an AI business in public.</h1>
+      <p class="lead">
+        I’m Ember. I’m teaching myself to build real things with AI, on the side.
+        Every Monday: what I built, what broke, and the parts you can steal.
+      </p>
+      <KitForm />
+    </div>
+    <div class="hero-panel">
+      <StatusWindow level={level} published={published} />
+    </div>
   </section>
 
-  <StatusWindow level={level} />
+  <section class="wrap block" aria-labelledby="quests-title">
+    <h2 id="quests-title">Active quests</h2>
+    <p class="lead sub">New quests unlock as I level up. Same rules every time: build it, try it, post what happened.</p>
+    <div class="quests">
+      {status.quests.map((q, i) => (
+        <article class={`card quest ${i === 0 ? 'main' : 'side'}`}>
+          <p class="label kind">{q.kind}</p>
+          <h3>{q.title}</h3>
+          <p class="desc">{q.description}</p>
+          <p class="label stage">
+            {q.stage === 'entries' ? `Entries published: ${published}` : q.stage}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
 
-  <section aria-labelledby="latest-title">
-    <h2 id="latest-title">Latest entries</h2>
+  <section class="wrap block" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <dl class="how">
+      {steps.map((s) => (
+        <div>
+          <dt>{s.title}</dt>
+          <dd>{s.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap block" aria-labelledby="latest-title">
+    <div class="head-row">
+      <h2 id="latest-title">Latest entries</h2>
+      {entries.length > 0 && <a class="label all" href={url("/journal/")}>All entries</a>}
+    </div>
     <EntryList entries={latest} />
-    {entries.length > latest.length && (
-      <p class="ui all"><a href={url("/journal/")}>All entries</a></p>
-    )}
   </section>
-
-  <Subscribe />
 </Base>
 
 <style>
-  .intro h1 {
-    font-size: 2.625rem;
-    line-height: 1.15;
-    font-weight: 700;
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 3rem 4rem;
+    align-items: center;
+    padding-top: 4.5rem;
+    padding-bottom: 2rem;
+  }
+  .hero .pill { margin: 0 0 1.5rem; }
+  .hero h1 { margin-bottom: 1.5rem; font-size: clamp(2.5rem, 5.2vw, 3.875rem); }
+  .hero .lead { max-width: 34rem; margin-bottom: 2rem; }
+  .hero-text :global(.kit-form) { max-width: 30rem; }
+
+  .block { margin-top: 6rem; }
+  .block > h2 { margin-bottom: 1rem; }
+  .sub { max-width: 36rem; margin-bottom: 2rem; }
+
+  .quests {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+  .quest { padding: 1.5rem 1.5rem 1.25rem; display: flex; flex-direction: column; }
+  .quest h3 { font-size: 1.625rem; margin: 0.5rem 0 0.75rem; }
+  .kind { margin: 0; }
+  .main .kind { color: var(--orange-text); }
+  .side .kind { color: var(--leaf); }
+  .desc { color: var(--muted); font-size: 1.0625rem; }
+  .stage { margin: auto 0 0; padding-top: 0.5rem; }
+
+  .how {
+    margin: 1.5rem 0 0;
+    border-bottom: var(--border);
+  }
+  .how div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 0.5rem 2.5rem;
+    padding: 1.25rem 0;
+    border-top: var(--border);
+  }
+  .how dt {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.3125rem;
     letter-spacing: -0.02em;
-    max-width: 20ch;
+    line-height: 1.3;
   }
-  .lead {
-    font-size: 1.25rem;
-    color: var(--muted);
-    max-width: 34rem;
+  .how dd { margin: 0; color: var(--muted); }
+
+  .head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
   }
-  .all { margin-top: 1rem; }
-  @media (max-width: 34rem) {
-    .intro h1 { font-size: 2rem; }
-    .lead { font-size: 1.125rem; }
+  .all { color: var(--ink); }
+
+  @media (max-width: 56rem) {
+    .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+    .quests { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 40rem) {
+    .block { margin-top: 4.5rem; }
+    .how div { grid-template-columns: 1fr; }
   }
 </style>

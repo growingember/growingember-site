@@ -1,81 +1,26 @@
 ---
 import { url } from '../lib/url';
-// Newsletter signup. The Kit form is loaded by Kit's embed script below.
-// To swap forms, replace the data-uid and src with the new form's embed code from Kit.
+import KitForm from './KitForm.astro';
+// The newsletter card shown at the end of entries and on the About and Subscribe pages.
 ---
-<section class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+<section class="subscribe card" id="subscribe" aria-labelledby="subscribe-title">
+  <p class="label kicker">The Monday email</p>
   <h2 id="subscribe-title">Get each entry by email</h2>
-  <p>One email every Monday with the new entry. Nothing else.</p>
-  <div class="kit-form">
-    <script is:inline async data-uid="bcb68fd45b" src="https://growing-ember.kit.com/bcb68fd45b/index.js"></script>
-  </div>
-  <p class="ui alt">
-    Prefer a feed reader? Use the <a href={url("/rss.xml")}>RSS feed</a>.
-  </p>
+  <p class="intro">One email every Monday with the new entry. Nothing else.</p>
+  <KitForm />
+  <p class="alt">Prefer a feed reader? Use the <a href={url("/rss.xml")}>RSS feed</a>.</p>
 </section>
 
 <style>
   .subscribe {
-    margin: 3.5rem 0 0;
-    padding: 1.5rem 1.5rem 0.5rem;
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--ember);
-    border-radius: 6px;
-    background: #fff;
+    margin: 4rem 0 0;
+    padding: 1.75rem 1.75rem 1.25rem;
   }
-  h2 { margin-top: 0; font-size: 1.3125rem; }
-  .kit-form { margin: 0 0 1rem; min-height: 3.25rem; }
-  .alt { color: var(--muted); }
-
-  /* Kit builds the form after the page loads, so these rules use :global() to reach it.
-     !important is needed where Kit writes inline styles. Goal: make it look native here. */
-  .kit-form :global(.formkit-form[data-uid]) {
-    max-width: none !important;
-    background: none !important;
-    border: 0 !important;
-    padding: 0 !important;
-    font-family: var(--sans) !important;
-  }
-  .kit-form :global(.formkit-form[data-uid] [data-style]) { padding: 0 !important; }
-  .kit-form :global(.formkit-form[data-uid] .formkit-header),
-  .kit-form :global(.formkit-form[data-uid] .formkit-subheader),
-  .kit-form :global(.formkit-form[data-uid] .formkit-background) { display: none !important; }
-  .kit-form :global(.formkit-form[data-uid] .formkit-input) {
-    font-family: var(--sans) !important;
-    font-size: 1rem !important;
-    color: var(--ink) !important;
-    border-color: var(--line) !important;
-    border-radius: 6px !important;
-  }
-  .kit-form :global(.formkit-form[data-uid] .formkit-input:focus) {
-    border-color: var(--ember) !important;
-  }
-  .kit-form :global(.formkit-form[data-uid] .formkit-submit) {
-    font-family: var(--sans) !important;
-    font-size: 1rem !important;
-    font-weight: 700 !important;
-    background-color: var(--ember) !important;
-    color: #fff !important;
-    border-radius: 6px !important;
-  }
-  .kit-form :global(.formkit-form[data-uid] .formkit-submit:hover) {
-    background-color: var(--ember-deep) !important;
-  }
-  .kit-form :global(.formkit-form[data-uid] .formkit-guarantee) {
-    font-family: var(--sans) !important;
-    font-size: 0.875rem !important;
-    color: var(--muted) !important;
-    text-align: left !important;
-    margin: 0.5rem 0 0 !important;
-  }
-  .kit-form :global(.formkit-form[data-uid] .formkit-alert:empty) { display: none !important; }
-  .kit-form :global(.formkit-form[data-uid] .formkit-fields) { margin-top: 0 !important; }
-  .kit-form :global(.formkit-form[data-uid] .formkit-powered-by-convertkit-container) {
-    justify-content: flex-start !important;
-    text-align: left !important;
-    margin: 0.75rem 0 0 !important;
-  }
-  .kit-form :global(.formkit-form[data-uid] .formkit-powered-by-convertkit) {
-    margin: 0 !important;
+  .kicker { color: var(--orange-text); margin: 0 0 0.5rem; }
+  h2 { font-size: 1.75rem; margin: 0 0 0.5rem; }
+  .intro { color: var(--muted); margin-bottom: 1.25rem; }
+  .alt { color: var(--muted); font-size: 0.9375rem; margin: 1.25rem 0 0; }
+  @media (max-width: 40rem) {
+    .subscribe { padding: 1.5rem 1.25rem 1rem; }
   }
 </style>

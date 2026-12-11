@@ -3,6 +3,17 @@ import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found">
-  <h1>This page doesn't exist</h1>
-  <p>The link may be old or mistyped. Try the <a href={url("/journal/")}>journal</a> or the <a href={url("/")}>home page</a>.</p>
+  <div class="wrap page">
+    <div class="read">
+      <p class="label pill">404 · Wrong turn</p>
+      <h1>This page doesn't exist</h1>
+      <p class="lead">The link may be old or mistyped. Try the <a href={url("/journal/")}>journal</a> or the <a href={url("/")}>home page</a>.</p>
+    </div>
+  </div>
 </Base>
+
+<style>
+  .page { padding-top: 3.5rem; }
+  .pill { margin: 0 0 1.25rem; }
+  h1 { margin-bottom: 1rem; }
+</style>

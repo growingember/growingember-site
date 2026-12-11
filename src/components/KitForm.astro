@@ -1,0 +1,95 @@
+---
+// The Kit (ConvertKit) email signup form, restyled to match the site.
+// To swap forms, replace data-uid and src below with the new form's embed code from Kit.
+// Kit builds the form after the page loads, so the styles use :global() to reach it,
+// and !important where Kit writes its own inline styles.
+---
+<div class="kit-form">
+  <script is:inline async data-uid="bcb68fd45b" src="https://growing-ember.kit.com/bcb68fd45b/index.js"></script>
+</div>
+
+<style>
+  .kit-form { min-height: 7.5rem; }
+
+  .kit-form :global(.formkit-form[data-uid]) {
+    max-width: none !important;
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font-family: var(--body) !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] [data-style]) { padding: 0 !important; }
+  .kit-form :global(.formkit-form[data-uid] .formkit-header),
+  .kit-form :global(.formkit-form[data-uid] .formkit-subheader),
+  .kit-form :global(.formkit-form[data-uid] .formkit-background) { display: none !important; }
+  .kit-form :global(.formkit-form[data-uid] .formkit-alert:empty) { display: none !important; }
+  .kit-form :global(.formkit-form[data-uid] .formkit-fields) {
+    margin: 0 !important;
+    display: grid !important;
+    gap: 0.875rem;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-field),
+  .kit-form :global(.formkit-form[data-uid] .formkit-submit) { margin: 0 !important; }
+
+  .kit-form :global(.formkit-form[data-uid] .formkit-input) {
+    font-family: var(--body) !important;
+    font-size: 1.0625rem !important;
+    color: var(--ink) !important;
+    background: var(--card) !important;
+    border: var(--border) !important;
+    border-radius: var(--radius) !important;
+    padding: 0.85rem 1rem !important;
+    width: 100%;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-input::placeholder) { color: var(--muted); }
+  .kit-form :global(.formkit-form[data-uid] .formkit-input:focus) {
+    outline: 3px solid var(--orange) !important;
+    outline-offset: 2px;
+  }
+
+  .kit-form :global(.formkit-form[data-uid] .formkit-submit) {
+    font-family: var(--mono) !important;
+    font-size: 0.9375rem !important;
+    font-weight: 700 !important;
+    background-color: var(--orange) !important;
+    color: var(--ink) !important;
+    border: var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: 4px 4px 0 var(--ink) !important;
+    transition: transform 0.1s, box-shadow 0.1s;
+    width: 100%;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-submit > span) { padding: 0.85rem 1rem !important; }
+  .kit-form :global(.formkit-form[data-uid] .formkit-submit:hover) {
+    transform: translate(1px, 1px);
+    box-shadow: 3px 3px 0 var(--ink) !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-submit:active) {
+    transform: translate(4px, 4px);
+    box-shadow: none !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-submit:focus-visible) {
+    outline: 3px solid var(--orange) !important;
+    outline-offset: 3px;
+  }
+
+  .kit-form :global(.formkit-form[data-uid] .formkit-guarantee) {
+    font-family: var(--mono) !important;
+    font-size: 0.6875rem !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted) !important;
+    text-align: left !important;
+    margin: 0.875rem 0 0 !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-powered-by-convertkit-container) {
+    justify-content: flex-start !important;
+    text-align: left !important;
+    margin: 0.625rem 0 0 !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-powered-by-convertkit) { margin: 0 !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-form :global(.formkit-form[data-uid] .formkit-submit) { transition: none; }
+  }
+</style>
