@@ -7,6 +7,6 @@ export const status = {
   role: 'Regular person, 9-to-5',
   started: 'December 2026',
   quest: 'Launch growingember.com',
-  questProgress: 33, // percent, 0 to 100
-  nextMilestone: 'Put the site online',
+  questProgress: 83, // percent, 0 to 100
+  nextMilestone: 'Publish Entry #1',
 };

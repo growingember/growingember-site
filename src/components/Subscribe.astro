@@ -1,12 +1,16 @@
 ---
 import { url } from '../lib/url';
-// Newsletter signup. The Kit (ConvertKit) form embed code replaces the placeholder paragraph below.
+// Newsletter signup. The Kit form is loaded by Kit's embed script below.
+// To swap forms, replace the data-uid and src with the new form's embed code from Kit.
 ---
 <section class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
   <h2 id="subscribe-title">Get each entry by email</h2>
   <p>One email every Monday with the new entry. Nothing else.</p>
-  <p class="ui placeholder">
-    The email signup opens soon. Until then, you can follow along with the <a href={url("/rss.xml")}>RSS feed</a>.
+  <div class="kit-form">
+    <script is:inline async data-uid="bcb68fd45b" src="https://growing-ember.kit.com/bcb68fd45b/index.js"></script>
+  </div>
+  <p class="ui alt">
+    Prefer a feed reader? Use the <a href={url("/rss.xml")}>RSS feed</a>.
   </p>
 </section>
 
@@ -20,5 +24,52 @@ import { url } from '../lib/url';
     background: #fff;
   }
   h2 { margin-top: 0; font-size: 1.3125rem; }
-  .placeholder { color: var(--muted); }
+  .kit-form { margin: 0 0 1rem; min-height: 3.25rem; }
+  .alt { color: var(--muted); }
+
+  /* Kit builds the form after the page loads, so these rules use :global() to reach it.
+     !important is needed where Kit writes inline styles. Goal: make it look native here. */
+  .kit-form :global(.formkit-form[data-uid]) {
+    max-width: none !important;
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font-family: var(--sans) !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] [data-style]) { padding: 0 !important; }
+  .kit-form :global(.formkit-form[data-uid] .formkit-header),
+  .kit-form :global(.formkit-form[data-uid] .formkit-subheader),
+  .kit-form :global(.formkit-form[data-uid] .formkit-background) { display: none !important; }
+  .kit-form :global(.formkit-form[data-uid] .formkit-input) {
+    font-family: var(--sans) !important;
+    font-size: 1rem !important;
+    color: var(--ink) !important;
+    border-color: var(--line) !important;
+    border-radius: 6px !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-input:focus) {
+    border-color: var(--ember) !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-submit) {
+    font-family: var(--sans) !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    background-color: var(--ember) !important;
+    color: #fff !important;
+    border-radius: 6px !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-submit:hover) {
+    background-color: var(--ember-deep) !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-guarantee) {
+    font-family: var(--sans) !important;
+    font-size: 0.875rem !important;
+    color: var(--muted) !important;
+    text-align: left !important;
+    margin: 0.5rem 0 0 !important;
+  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-powered-by-convertkit-container) {
+    justify-content: flex-start !important;
+    margin: 0.75rem 0 0 !important;
+  }
 </style>
