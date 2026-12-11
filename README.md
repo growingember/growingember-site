@@ -1,5 +1,66 @@
 # Growing Ember website
 
-growingember.com: a weekly written journal. A regular person with a 9-to-5 and no coding background, documenting how I build an AI business on the side.
+[growingember.com](https://growingember.com): a weekly written journal. A regular person with a 9-to-5 and no coding background, documenting how I build an AI business on the side.
 
-Stack: Astro -> GitHub -> GitHub Pages. Domain at Porkbun. See CLAUDE.md for the full brief.
+Built with [Astro](https://astro.build), stored on GitHub, published free by GitHub Pages. Every push to `main` rebuilds and republishes the site automatically (about a minute).
+
+## Publishing a new weekly entry
+
+1. **Copy the last entry file.** Entries live in `src/content/journal/`. Make a new file there with a short, lowercase name using dashes, for example `week-2-first-paying-customer.md`. That name becomes the web address: `growingember.com/journal/week-2-first-paying-customer/`.
+
+2. **Fill in the top part** (the "frontmatter", between the `---` lines):
+
+   ```markdown
+   ---
+   title: "Entry #2: Short title here"
+   date: 2026-12-21
+   summary: "One line that shows under the title in lists and in the RSS feed."
+   tags: [tools, setbacks]
+   draft: true
+   ---
+   ```
+
+   - `date` is the Monday it goes out, written year-month-day.
+   - `draft: true` keeps it off the live site while you work on it.
+
+3. **Write the entry** under these five headings (each starts with `## `):
+
+   ```markdown
+   ## What I worked on this week
+   ## What I figured out
+   ## What broke
+   ## The numbers
+   ## Next week
+   ```
+
+   The numbers: percentages and milestones only. Never real money amounts, balances or account details.
+
+4. **Preview it on your computer.** In this folder, run `npm run dev` and open <http://localhost:4321>. Drafts show here with an orange "Draft" label. The page updates every time you save.
+
+5. **Publish it Monday morning.** Change `draft: true` to `draft: false`, then save and push:
+
+   ```
+   git add -A
+   git commit -m "Entry #2"
+   git push
+   ```
+
+   About a minute later it's live on the home page, the journal and the RSS feed.
+
+Or simply tell Claude Code: "publish this week's entry" and paste the text.
+
+## Updating the status window
+
+The panel on the home page reads from `src/data/status.ts`. Change the quest, the percentage and the next milestone there whenever things move. The level counts up by itself: one level per published entry.
+
+## Where things are
+
+| What | File |
+|---|---|
+| Journal entries | `src/content/journal/*.md` |
+| Status window values | `src/data/status.ts` |
+| About page | `src/pages/about.astro` |
+| Newsletter box | `src/components/Subscribe.astro` |
+| Colors and fonts | `src/styles/global.css` |
+| Header, menu, footer | `src/layouts/Base.astro` |
+| Automatic publishing | `.github/workflows/deploy.yml` |
