@@ -7,9 +7,9 @@ export const status = {
 
   // The dark "Current quest" panel at the top of the home page
   currentQuest: {
-    title: 'Launch growingember.com',
-    progress: 83, // percent, 0 to 100
-    next: 'Publish Entry #1',
+    title: 'Plan Ember OS',
+    progress: 0, // percent, 0 to 100
+    next: 'Map how every piece of Ember OS fits together',
   },
 
   // The "Active quests" cards
@@ -19,7 +19,7 @@ export const status = {
       title: 'Build my first AI tool: a household finance dashboard',
       description:
         'A dashboard for our household money, built with AI from scratch. Progress shown as percentages and milestones, never real numbers.',
-      stage: 'Stage: tutorial',
+      stage: 'Stage: phase 1 cleared',
     },
     {
       kind: 'Brand quest',
