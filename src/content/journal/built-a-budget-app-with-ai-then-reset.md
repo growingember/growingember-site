@@ -1,5 +1,5 @@
 ---
-title: "I built a budget app with AI, then reset everything (Entry #2)"
+title: "Entry #2: I built a budget app with AI, then reset everything"
 date: 2026-12-20
 summary: "I built a budget app with AI and no coding background. 851 checks passed. Then I typed one sentence that ended the whole project."
 tags: [reset, money-app, building-with-ai]
