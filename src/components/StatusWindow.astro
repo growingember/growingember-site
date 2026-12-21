@@ -1,39 +1,20 @@
 ---
-// The dark "Current quest" panel: the status window, in the old site's style.
-// Values come from src/data/status.ts; the level is counted from published entries.
-import { status } from '../data/status';
+// The dark status window, in the old site's style.
+// The level is counted from published entries: level 1 to start, plus one per entry.
 
 interface Props {
   level: number;
   published: number;
 }
 const { level, published } = Astro.props;
-const q = status.currentQuest;
-const pct = Math.max(0, Math.min(100, Math.round(q.progress)));
 ---
-<section class="panel" aria-labelledby="quest-title">
+<section class="panel" aria-labelledby="status-title">
   <div class="top">
-    <p class="label kicker">Current quest</p>
+    <p class="label kicker">Status window</p>
     <p class="label lv">Lv. <span>{level}</span></p>
   </div>
-  <h2 id="quest-title">{q.title}</h2>
-  <div
-    class="bar"
-    role="progressbar"
-    aria-label="Quest progress"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    aria-valuenow={pct}
-    style={`--pct: ${pct}%`}
-  >
-    <span class="fill"></span>
-  </div>
-  <div class="foot label">
-    <span>{pct}% complete</span>
-    <span>Next: {q.next}</span>
-  </div>
+  <h2 id="status-title">Ember</h2>
   <dl class="label stats">
-    <div><dt>Player</dt><dd>{status.name}</dd></div>
     <div><dt>Entries</dt><dd>{published} published</dd></div>
     <div><dt>New entry</dt><dd>Every Monday</dd></div>
   </dl>
@@ -67,35 +48,11 @@ const pct = Math.max(0, Math.min(100, Math.round(q.progress)));
   h2 {
     font-size: clamp(1.5rem, 2.6vw, 1.875rem);
     line-height: 1.15;
-    margin: 0 0 1.125rem;
-  }
-  .bar {
-    height: 1.125rem;
-    border: 2px solid #fff;
-    border-radius: 999px;
-    background: #3a3f47;
-    overflow: hidden;
-  }
-  .fill {
-    display: block;
-    height: 100%;
-    width: var(--pct);
-    background: var(--orange);
-    border-right: 2px solid #fff;
-    animation: fill 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
-  }
-  @keyframes fill { from { width: 0; } }
-  @media (prefers-reduced-motion: reduce) { .fill { animation: none; } }
-  .foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.25rem 1rem;
-    margin-top: 0.75rem;
+    margin: 0;
   }
   .stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem 1rem;
     margin: 1.25rem 0 0;
     padding-top: 1rem;
@@ -103,7 +60,4 @@ const pct = Math.max(0, Math.min(100, Math.round(q.progress)));
   }
   dt { color: #8f968c; font-weight: 500; }
   dd { margin: 0.15rem 0 0; }
-  @media (max-width: 26rem) {
-    .stats { grid-template-columns: 1fr 1fr; }
-  }
 </style>

@@ -1,25 +1,14 @@
-// What the home page shows about your progress. Edit these whenever things change.
-// The level counts by itself: you start at level 1, plus one per published journal entry.
-// Keep this privacy-safe: percentages and milestones only, never money amounts.
+// The "Active quests" cards on the home page. Edit these whenever things change.
+// Keep this privacy-safe: milestones only, never money amounts or real names.
 
 export const status = {
-  name: 'Ember',
-
-  // The dark "Current quest" panel at the top of the home page
-  currentQuest: {
-    title: 'Plan Ember OS',
-    progress: 0, // percent, 0 to 100
-    next: 'Map how every piece of Ember OS fits together',
-  },
-
-  // The "Active quests" cards
   quests: [
     {
       kind: 'Main quest',
-      title: 'Build my first AI tool: a household finance dashboard',
+      title: 'Financial Tracker Finish',
       description:
-        'A dashboard for our household money, built with AI from scratch. Progress shown as percentages and milestones, never real numbers.',
-      stage: 'Stage: phase 1 cleared',
+        'Finish the household money tracker I am building with AI. Progress shown as milestones, never real numbers.',
+      stage: 'Stage: in progress',
     },
     {
       kind: 'Brand quest',
