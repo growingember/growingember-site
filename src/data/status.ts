@@ -7,8 +7,8 @@ export const status = {
       kind: 'Main quest',
       title: 'Financial Tracker Finish',
       description:
-        'Finish the household money tracker I am building with AI. Progress shown as milestones, never real numbers.',
-      stage: 'Stage: in progress',
+        'The household money tracker I built with AI. Finished on the third try. Shown as milestones, never real numbers.',
+      stage: 'Stage: finished',
     },
     {
       kind: 'Brand quest',
