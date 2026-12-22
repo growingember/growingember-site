@@ -5,12 +5,14 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  // Keep a page out of search results, e.g. the subscriber thank-you page.
+  noindex?: boolean;
 }
 
 const siteName = 'Growing Ember';
 const tagline =
   'No CS degree. Building an AI business in public, one weekly journal entry at a time.';
-const { title, description = tagline } = Astro.props;
+const { title, description = tagline, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${siteName}` : siteName;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
@@ -30,6 +32,7 @@ const flame = `<svg aria-hidden="true" viewBox="0 0 32 32" width="26" height="26
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={siteName} href={url("/rss.xml")} />
     <meta property="og:title" content={fullTitle} />

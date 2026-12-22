@@ -1,0 +1,133 @@
+---
+// The thank-you page new subscribers land on after confirming their email.
+// It is not in the menu and is kept out of search results. Kit's sign-up form points here.
+import fs from 'node:fs';
+import path from 'node:path';
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+
+// The rules file itself lives in public/ so the Download button can serve it.
+// Read from the project folder, which is where the build runs.
+const rules = fs.readFileSync(path.join(process.cwd(), 'public', 'one-page-rules-file.md'), 'utf-8').trim();
+const fileHref = url('/one-page-rules-file.md');
+---
+<Base title="Your one-page rules file" description="Twelve rules for building with AI, on one page." noindex>
+  <div class="wrap page">
+    <div class="read">
+      <p class="label pill">You're in</p>
+      <h1>Your one-page rules file</h1>
+      <p class="lead">
+        Thanks for subscribing. Here are the twelve rules. Copy them, or download the file.
+      </p>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="copy-rules">Copy the rules</button>
+        <a class="btn" href={fileHref} download="one-page-rules-file.md">Download the file</a>
+        <span class="label status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <pre class="card rules" id="rules-text" tabindex="0" aria-label="The one-page rules file">{rules}</pre>
+
+      <h2>How to use it</h2>
+      <ol class="steps">
+        <li>Put the file in your project folder.</li>
+        <li>
+          Rename it to the name your tool reads. Claude Code reads <code>CLAUDE.md</code>. Codex and many
+          other tools read <code>AGENTS.md</code>. Not sure? Ask your tool: "Which file do you read for
+          project rules?"
+        </li>
+        <li>Fill in every [bracket].</li>
+        <li>
+          Start a new session and type: "Read the rules file. Tell me the three rules that matter most for
+          today's step."
+        </li>
+      </ol>
+
+      <p class="next">
+        A new entry arrives every Monday. Until then, the <a href={url('/journal/')}>journal</a> has the
+        story so far.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const button = document.getElementById('copy-rules');
+  const status = document.getElementById('copy-status');
+  const text = document.getElementById('rules-text');
+  button?.addEventListener('click', async () => {
+    if (!text || !status) return;
+    try {
+      await navigator.clipboard.writeText(text.textContent ?? '');
+      status.textContent = 'Copied';
+    } catch {
+      // Clipboard blocked: select the text so the reader can copy it by hand.
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      status.textContent = 'Selected. Press Ctrl+C or Cmd+C';
+    }
+  });
+</script>
+
+<style>
+  .page { padding-top: 3.5rem; padding-bottom: 4rem; }
+  .pill { margin: 0 0 1.25rem; }
+  h1 { margin-bottom: 1rem; }
+  h2 { font-size: 1.625rem; margin: 3rem 0 1rem; }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.875rem;
+    margin: 2rem 0 1.5rem;
+  }
+  .btn {
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--card);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 0.7rem 1.1rem;
+    cursor: pointer;
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .btn.primary { background: var(--orange); }
+  .btn:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 var(--ink); }
+  .btn:active { transform: translate(4px, 4px); box-shadow: none; }
+  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .status { color: var(--orange-text); }
+
+  .rules {
+    margin: 0;
+    padding: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .steps {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    padding-left: 1.4rem;
+    margin: 0;
+  }
+  .steps li + li { margin-top: 0.6rem; }
+  .steps code { font-family: var(--mono); font-size: 0.9em; }
+  .next { margin-top: 2.5rem; font-size: 1.125rem; color: var(--muted); }
+
+  @media (max-width: 40rem) {
+    .rules { padding: 1.1rem; font-size: 0.875rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>
