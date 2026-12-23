@@ -48,7 +48,7 @@ By then the app had 59 automated checks, and all of them were green.
 
 Then I made my practice spreadsheet as strict as the real one, and 53 turned red at once. They had only been passing because the practice was too easy.
 
-The dates were wrong too. Every one was a day early, because the code was running on New York time and the spreadsheet was running on California time.
+The dates were wrong too. Every one was a day early, because the code and the spreadsheet were set to different time zones.
 
 ## If you keep starting over
 

@@ -12,7 +12,7 @@ shareAlt: "Ember, looking puzzled, in a tray of green check marks, facing five a
 
 On Saturday night my money app had 851 automated checks, and every one of them was green.
 
-Then I typed: "I really don't know what I need to look at."
+Then I said I didn't know what to look at.
 
 That sentence ended the project.
 
