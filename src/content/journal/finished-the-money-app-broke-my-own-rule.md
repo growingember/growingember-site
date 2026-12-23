@@ -55,9 +55,9 @@ It told me before I asked. It hadn't saved them, and it closed the page. From th
 
 ## Built and deleted in one day
 
-I also put a chat advisor in the app, so I could ask it about our money. Then I was asked how I really use the thing.
+I also put a chat advisor in the app, so I could ask it about money. Then I was asked how I really use the thing.
 
-My honest answer was that I open it to see whether the debt is going down, and I almost never touched the advisor. So the advisor is gone, along with its code, its saved chats and its key. In its place is one line on the home page that says whether what we owe went down or up in the last 30 days.
+My honest answer was that I open it to see whether the debt is going down, and I almost never touched the advisor. So the advisor is gone, along with its code, its saved chats and its key. In its place is one line on the home page that says whether the debt went down or up in the last 30 days.
 
 ## Too many words
 

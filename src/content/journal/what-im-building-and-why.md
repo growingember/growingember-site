@@ -24,11 +24,11 @@ I broke it in week one. You're reading this four days late.
 
 ## A boss with a health bar
 
-In the webtoons I read every night, a status window floats over the main character: level, HP, current quest. I've always come back to the idea of having one for my own life, so I'm building it, and I'm starting with our household money.
+In the webtoons I read every night, a status window floats over the main character: level, HP, current quest. I keep coming back to the idea of having one for my own life, so I'm building it, and I'm starting with money.
 
 I have no coding background. I decide what gets built, and an AI tool does most of the typing. This website took one afternoon. The money dashboard took a few days, and it now holds every credit card and two years of history, and updates itself every morning.
 
-It also has a boss. Our total card debt is an HP bar that shrinks as we pay it down.
+It also has a boss. The total card debt is an HP bar that shrinks as it gets paid down.
 
 ![Ember, small and smiling, facing a big grumpy purple monster with blank payment cards along its back and a full red health bar over its head](./images/the-boss.jpg)
 
