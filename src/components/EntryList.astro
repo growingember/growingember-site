@@ -1,7 +1,7 @@
 ---
 import { url } from '../lib/url';
 import type { CollectionEntry } from 'astro:content';
-import { formatDate } from '../lib/entries';
+import { formatDate, splitTitle } from '../lib/entries';
 
 interface Props {
   entries: CollectionEntry<'journal'>[];
@@ -16,12 +16,12 @@ const { entries } = Astro.props;
   <ol class="entries">
     {entries.map((entry) => (
       <li>
-        <p class="meta label">
-          <time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDate(entry.data.date)}</time>
+        <p class="meta">
+          {splitTitle(entry.data.title).number && `${splitTitle(entry.data.title).number}, `}<time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDate(entry.data.date)}</time>
           {entry.data.draft && <span class="draft" title="Only visible on your computer">Draft</span>}
         </p>
         <div class="text">
-          <h3><a href={url(`/journal/${entry.id}/`)}>{entry.data.title}</a></h3>
+          <h2><a href={url(`/journal/${entry.id}/`)}>{splitTitle(entry.data.title).headline}</a></h2>
           <p class="summary">{entry.data.summary}</p>
         </div>
       </li>
@@ -30,53 +30,12 @@ const { entries } = Astro.props;
 )}
 
 <style>
-  .entries {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    border-bottom: var(--border);
-  }
-  li {
-    padding: 1.5rem 0;
-    border-top: var(--border);
-  }
-  .meta {
-    margin: 0 0 0.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    color: var(--muted);
-  }
-  /* Wider screens: the date sits in its own column, like a logbook */
-  @media (min-width: 46rem) {
-    li {
-      display: grid;
-      grid-template-columns: 10rem minmax(0, 1fr);
-      gap: 0 2rem;
-    }
-    .meta {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-      margin: 0;
-      padding-top: 0.45rem;
-    }
-  }
-  .draft {
-    color: var(--ink);
-    background: #ffd8c9;
-    border: 2px solid var(--ink);
-    border-radius: 6px;
-    padding: 0 0.4rem;
-  }
-  h3 { font-size: 1.5rem; margin: 0 0 0.5rem; }
-  h3 a { color: var(--ink); text-decoration: none; }
-  h3 a:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--orange);
-    text-decoration-thickness: 3px;
-  }
-  .summary { margin: 0; color: var(--muted); }
-  .empty { color: var(--muted); }
+  .entries { list-style: none; margin: 0; padding: 0; }
+  li + li { margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--line); }
+  .meta { margin: 0 0 0.3rem; font-size: 1rem; color: var(--muted); }
+  .draft { margin-left: 0.6rem; padding: 0 0.4rem; border-radius: 4px; color: var(--ink); background: #ffd894; }
+  h2 { font-size: 1.6rem; }
+  h2 a { color: var(--ink); text-decoration: none; }
+  h2 a:hover { text-decoration: underline; }
+  .summary { margin: 0.4rem 0 0; }
 </style>

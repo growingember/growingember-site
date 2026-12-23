@@ -8,6 +8,12 @@ export async function getEntries() {
   return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+// "Entry #3: I wrote one page of rules." becomes its number and its headline.
+export function splitTitle(title: string) {
+  const m = title.match(/^(Entry #\d+): (.*)$/);
+  return m ? { number: m[1], headline: m[2] } : { number: undefined, headline: title };
+}
+
 export function formatDate(date: Date) {
   return date.toLocaleDateString('en-US', {
     year: 'numeric',

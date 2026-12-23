@@ -1,0 +1,28 @@
+---
+// One picture of the moon office: a tall one for phones, a wide one for everything else.
+import { getImage } from 'astro:assets';
+import phoneHome from '../assets/moon/phone.webp';
+import wideHome from '../assets/moon/computer.webp';
+import phoneTop from '../assets/moon/top-phone.webp';
+import wideTop from '../assets/moon/top-computer.webp';
+import phoneEnd from '../assets/moon/end-phone.webp';
+import wideEnd from '../assets/moon/end-computer.webp';
+
+interface Props { name: 'home' | 'top' | 'end'; alt?: string }
+const { name, alt = '' } = Astro.props;
+const [tall, wide] = { home: [phoneHome, wideHome], top: [phoneTop, wideTop], end: [phoneEnd, wideEnd] }[name];
+const sizes = async (src: ImageMetadata, widths: number[]) =>
+  (await Promise.all(widths.map(async (width) => `${(await getImage({ src, width, format: 'webp', quality: 72 })).src} ${width}w`))).join(', ');
+const tallSet = await sizes(tall, [780, 1170]);
+const wideSet = await sizes(wide, [1440, 1920, 2880]);
+const last = name === 'end';
+---
+<picture>
+  <source media={`(max-width: ${name === 'home' ? 599 : 699}px)`} srcset={tallSet} sizes="100vw" width={tall.width} height={tall.height} />
+  <img src={wideSet.split(' ')[0]} srcset={wideSet} sizes="100vw" width={wide.width} height={wide.height} alt={alt}
+    loading={last ? 'lazy' : 'eager'} fetchpriority={last ? undefined : 'high'} decoding="async" />
+</picture>
+
+<style>
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+</style>

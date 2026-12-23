@@ -5,21 +5,6 @@ import { getEntries } from '../../lib/entries';
 
 const entries = await getEntries();
 ---
-<Base title="Journal" description="Every Growing Ember journal entry, newest first.">
-  <div class="wrap page">
-    <p class="label pill">The quest log</p>
-    <h1>Journal</h1>
-    <p class="lead">Every entry, newest first. A new one goes up every Monday.</p>
-    <div class="list">
-      <EntryList entries={entries} />
-    </div>
-  </div>
+<Base title="Journal" description="Every Growing Ember journal entry, newest first." under="Every entry, newest first. A new one goes up every Monday.">
+  <EntryList entries={entries} />
 </Base>
-
-<style>
-  .page { padding-top: 3.5rem; }
-  .pill { margin: 0 0 1.25rem; }
-  h1 { margin-bottom: 1rem; }
-  .lead { max-width: 36rem; margin-bottom: 2.5rem; }
-  .list { max-width: 52rem; }
-</style>

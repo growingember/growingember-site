@@ -1,12 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Subscribe from '../components/Subscribe.astro';
 ---
 <Base title="About" description="Who writes Growing Ember, and why.">
-  <div class="wrap page">
-    <div class="read">
-      <p class="label pill">Player one</p>
-      <h1>About</h1>
       <div class="prose">
         <p class="opening">
           Hi, I'm Ember. I have a full-time <span class="nowrap">9-to-5</span> and no CS degree.
@@ -29,20 +24,8 @@ import Subscribe from '../components/Subscribe.astro';
           You can reach me at <a href="mailto:hello@growingember.com">hello@growingember.com</a>.
         </p>
       </div>
-      <Subscribe />
-    </div>
-  </div>
 </Base>
 
 <style>
-  .page { padding-top: 3.5rem; }
-  .pill { margin: 0 0 1.25rem; }
-  h1 { margin-bottom: 1.75rem; }
-  .opening {
-    font-size: 1.375rem;
-    line-height: 1.6;
-  }
-  @media (max-width: 40rem) {
-    .opening { font-size: 1.1875rem; }
-  }
+  .opening { font-size: 1.2em; font-weight: 550; line-height: 1.5; }
 </style>

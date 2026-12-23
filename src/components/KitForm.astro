@@ -6,90 +6,47 @@
 ---
 <div class="kit-form">
   <script is:inline async data-uid="bcb68fd45b" src="https://growing-ember.kit.com/bcb68fd45b/index.js"></script>
+  <!-- Shown only while the form is missing, e.g. when a browser blocks Kit. -->
+  <a class="instead" href="https://growing-ember.kit.com/bcb68fd45b">Subscribe here</a>
 </div>
 
-<style>
-  .kit-form { min-height: 7.5rem; }
-
-  .kit-form :global(.formkit-form[data-uid]) {
-    max-width: none !important;
-    background: none !important;
-    border: 0 !important;
-    padding: 0 !important;
-    font-family: var(--body) !important;
+<script>
+  // Two things Kit's form leaves out: letting the browser fill in the email, and reading errors aloud.
+  for (const box of document.querySelectorAll('.kit-form')) {
+    new MutationObserver(() => {
+      box.querySelector('input[type="email"]:not([autocomplete])')?.setAttribute('autocomplete', 'email');
+      box.querySelectorAll('.formkit-alert-error:not([role])').forEach((e) => e.setAttribute('role', 'alert'));
+    }).observe(box, { childList: true, subtree: true });
   }
+</script>
+
+<style>
+  .kit-form { min-height: 118px; }
+  .instead { display: inline-block; padding: 0.75rem 1.1rem; border-radius: 12px; font-size: 1rem; font-weight: 700; line-height: 1.5; color: #fff; background: var(--button, var(--orange)); text-decoration: none; }
+  .instead:hover { color: #fff; text-decoration: underline; }
+  .kit-form:has(:global(.formkit-form)) .instead { display: none; }
+  .kit-form :global(.formkit-form[data-uid]) { max-width: none !important; background: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; font-family: var(--body) !important; }
   .kit-form :global(.formkit-form[data-uid] [data-style]) { padding: 0 !important; }
   .kit-form :global(.formkit-form[data-uid] .formkit-header),
   .kit-form :global(.formkit-form[data-uid] .formkit-subheader),
-  .kit-form :global(.formkit-form[data-uid] .formkit-background) { display: none !important; }
+  .kit-form :global(.formkit-form[data-uid] .formkit-background),
   .kit-form :global(.formkit-form[data-uid] .formkit-alert:empty) { display: none !important; }
-  .kit-form :global(.formkit-form[data-uid] .formkit-fields) {
-    margin: 0 !important;
-    display: grid !important;
-    gap: 0.875rem;
-  }
-  .kit-form :global(.formkit-form[data-uid] .formkit-field),
-  .kit-form :global(.formkit-form[data-uid] .formkit-submit) { margin: 0 !important; }
-
+  .kit-form :global(.formkit-form[data-uid] .formkit-fields) { display: flex !important; flex-wrap: wrap !important; gap: 0.5rem; margin: 0 !important; }
+  .kit-form :global(.formkit-form[data-uid] .formkit-field) { flex: 1 1 10rem !important; min-width: 0 !important; margin: 0 !important; }
   .kit-form :global(.formkit-form[data-uid] .formkit-input) {
-    font-family: var(--body) !important;
-    font-size: 1.0625rem !important;
-    color: var(--ink) !important;
-    background: var(--card) !important;
-    border: var(--border) !important;
-    border-radius: var(--radius) !important;
-    padding: 0.85rem 1rem !important;
-    width: 100%;
+    width: 100%; height: 48px; padding: 0 0.9rem !important; font: 500 1rem var(--body) !important;
+    color: var(--ink) !important; background: #fff !important; border: 2px solid var(--ink) !important; border-radius: 12px !important;
   }
-  .kit-form :global(.formkit-form[data-uid] .formkit-input::placeholder) { color: var(--muted); }
-  .kit-form :global(.formkit-form[data-uid] .formkit-input:focus) {
-    outline: 3px solid var(--orange) !important;
-    outline-offset: 2px;
-  }
-
+  .kit-form :global(.formkit-form[data-uid] .formkit-input::placeholder) { color: #62557a !important; opacity: 1; }
   .kit-form :global(.formkit-form[data-uid] .formkit-submit) {
-    font-family: var(--mono) !important;
-    font-size: 0.9375rem !important;
-    font-weight: 700 !important;
-    background-color: var(--orange) !important;
-    color: var(--ink) !important;
-    border: var(--border) !important;
-    border-radius: var(--radius) !important;
-    box-shadow: 4px 4px 0 var(--ink) !important;
-    transition: transform 0.1s, box-shadow 0.1s;
-    width: 100%;
+    flex: 0 0 auto !important; width: auto !important; height: 48px; margin: 0 !important; border: 0 !important; border-radius: 12px !important;
+    font: 700 1rem var(--body) !important; color: #fff !important; background: var(--button, var(--orange)) !important;
   }
-  .kit-form :global(.formkit-form[data-uid] .formkit-submit > span) { padding: 0.85rem 1rem !important; }
-  .kit-form :global(.formkit-form[data-uid] .formkit-submit:hover) {
-    transform: translate(1px, 1px);
-    box-shadow: 3px 3px 0 var(--ink) !important;
-  }
-  .kit-form :global(.formkit-form[data-uid] .formkit-submit:active) {
-    transform: translate(4px, 4px);
-    box-shadow: none !important;
-  }
-  .kit-form :global(.formkit-form[data-uid] .formkit-submit:focus-visible) {
-    outline: 3px solid var(--orange) !important;
-    outline-offset: 3px;
-  }
-
-  .kit-form :global(.formkit-form[data-uid] .formkit-guarantee) {
-    font-family: var(--mono) !important;
-    font-size: 0.6875rem !important;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted) !important;
-    text-align: left !important;
-    margin: 0.875rem 0 0 !important;
-  }
-  .kit-form :global(.formkit-form[data-uid] .formkit-powered-by-convertkit-container) {
-    justify-content: flex-start !important;
-    text-align: left !important;
-    margin: 0.625rem 0 0 !important;
-  }
+  .kit-form :global(.formkit-form[data-uid] .formkit-submit > span) { padding: 0 1.1rem !important; }
+  .kit-form :global(.formkit-form[data-uid] .formkit-submit:hover > span) { background: #0000002b; }
+  .kit-form :global(.formkit-form[data-uid] :is(.formkit-input, .formkit-submit):focus-visible) { outline: 3px solid #fff !important; outline-offset: 2px; box-shadow: 0 0 0 3px var(--ink) !important; }
+  /* Kit's own small print and badge: kept, just closer together. */
+  .kit-form :global(.formkit-form[data-uid] .formkit-guarantee) { margin: 0.5rem 0 0 !important; font: 450 0.875rem/1.4 var(--body) !important; color: var(--ink) !important; text-align: left !important; }
+  .kit-form :global(.formkit-form[data-uid] .formkit-powered-by-convertkit-container) { margin: 0.4rem 0 0 !important; justify-content: flex-start !important; }
   .kit-form :global(.formkit-form[data-uid] .formkit-powered-by-convertkit) { margin: 0 !important; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .kit-form :global(.formkit-form[data-uid] .formkit-submit) { transition: none; }
-  }
 </style>

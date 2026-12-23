@@ -52,21 +52,23 @@ Built with [Astro](https://astro.build), stored on GitHub, published free by Git
 
 Or simply tell Claude Code: "publish this week's entry" and paste the text.
 
-## The status window
+## The design (v1, the moon office)
 
-The home page's dark status window shows the level and the number of published entries. Both count by themselves: level 1 to start, plus one per published entry. There is nothing to update by hand.
+The home page shows the newest entry by itself: Ember says its title in the speech bubble. The "Money tracker" sign opens the newest entry tagged `money-app`. The pictures are in `src/assets/moon/`, one tall for phones and one wide for computers.
 
-## Updating the quests
+## The tools page
 
-The "Active quests" cards on the home page read from `src/data/status.ts`. Change the quest names, descriptions and stages there whenever things move. Milestones only, never money amounts.
+`src/data/tools.ts` holds every tool. Add one there and it shows on the Tools page.
+
+- To show tools at the end of an entry, add `tools: [claude-code]` to the top part of that entry, using the names from that file.
 
 ## Where things are
 
 | What | File |
 |---|---|
 | Journal entries | `src/content/journal/*.md` |
-| Quests | `src/data/status.ts` |
-| Status window | `src/components/StatusWindow.astro` |
+| Tools | `src/data/tools.ts` |
+| Moon office pictures | `src/assets/moon/`, shown by `src/components/Scene.astro` |
 | About page | `src/pages/about.astro` |
 | Newsletter form (Kit) | `src/components/KitForm.astro` |
 | Colors and fonts | `src/styles/global.css` |

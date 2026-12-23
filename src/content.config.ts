@@ -2,6 +2,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { tools } from './data/tools';
 
 const journal = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
@@ -17,6 +18,8 @@ const journal = defineCollection({
     // The picture shown when the entry is shared: a 1200 x 630 file in public/share/, and what it shows.
     share: z.string().optional(),
     shareAlt: z.string().optional(),
+    // Names from src/data/tools.ts, shown at the end of the entry under "Tools I used for this entry".
+    tools: z.array(z.string().refine((id) => id in tools, 'not in src/data/tools.ts')).default([]),
     // Set this when an entry is rewritten after it was published.
     updated: z.coerce.date().optional(),
   }),

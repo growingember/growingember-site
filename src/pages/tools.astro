@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolList from '../components/ToolList.astro';
+import { toolList } from '../data/tools';
+---
+<Base title="Tools I use" description="The tools behind Growing Ember, and what each one does.">
+  <ToolList tools={toolList()} />
+</Base>

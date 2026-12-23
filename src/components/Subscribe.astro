@@ -1,26 +1,31 @@
 ---
-import { url } from '../lib/url';
+// The end of every page except the home page: Ember at the desk, asking you to subscribe.
+import Scene from './Scene.astro';
 import KitForm from './KitForm.astro';
-// The newsletter card shown at the end of entries and on the About and Subscribe pages.
 ---
-<section class="subscribe card" id="subscribe" aria-labelledby="subscribe-title">
-  <p class="label kicker">The Monday email</p>
-  <h2 id="subscribe-title">Get each entry by email</h2>
-  <p class="intro">One email every Monday with the new entry. New subscribers also get my one-page rules file.</p>
-  <KitForm />
-  <p class="alt">Prefer a feed reader? Use the <a href={url("/rss.xml")}>RSS feed</a>.</p>
+<section class="end" id="subscribe" aria-labelledby="subscribe-title">
+  <Scene name="end" alt="Ember, a small flame, at a desk in the moon office courtyard" />
+  <div class="bubble">
+    <h2 id="subscribe-title">Every Monday: what I built, what broke, and the parts you can steal.</h2>
+    <KitForm />
+    <p>New subscribers also get my one-page rules file.</p>
+  </div>
 </section>
 
 <style>
-  .subscribe {
-    margin: 4rem 0 0;
-    padding: 1.75rem 1.75rem 1.25rem;
+  .end { position: relative; overflow: hidden; height: 800px; background: linear-gradient(var(--night) 40%, #cbbfe8 70%); }
+  /* The picture stops above the bottom so the sign-up has room and Ember stays in view. */
+  .end :global(img) { height: calc(100% - 100px); mask: linear-gradient(#000 88%, transparent); }
+  .end::before {
+    content: ''; position: absolute; z-index: 1; top: -1px; left: -15%; width: 130%; height: 46px;
+    background: var(--paper); border-radius: 0 0 50% 50% / 0 0 100% 100%;
   }
-  .kicker { color: var(--orange-text); margin: 0 0 0.5rem; }
-  h2 { font-size: 1.75rem; margin: 0 0 0.5rem; }
-  .intro { color: var(--muted); margin-bottom: 1.25rem; }
-  .alt { color: var(--muted); font-size: 0.9375rem; margin: 1.25rem 0 0; }
-  @media (max-width: 40rem) {
-    .subscribe { padding: 1.5rem 1.25rem 1rem; }
+  .bubble { position: absolute; left: 1rem; right: 1rem; bottom: 1.25rem; padding: 1.1rem 1.15rem; }
+  h2 { font-size: 1.3rem; line-height: 1.18; margin-bottom: 0.8rem; }
+  p { margin: 0.6rem 0 0; font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
+  @media (min-width: 700px) {
+    .end { height: calc(clamp(560px, 50vw, 860px) + 100px); }
+    .bubble { left: 50%; right: auto; bottom: 4%; width: min(600px, 60vw); transform: translateX(-50%); padding: 1.4rem 1.6rem; }
+    h2 { font-size: 1.5rem; }
   }
 </style>

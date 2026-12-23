@@ -9,6 +9,7 @@ export async function GET(context) {
   const pages = [
     { path: '/', changed: newest },
     { path: '/journal/', changed: newest },
+    { path: '/tools/' },
     { path: '/about/' },
     { path: '/subscribe/' },
     { path: '/privacy/' },

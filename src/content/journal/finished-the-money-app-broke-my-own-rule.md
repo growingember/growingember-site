@@ -3,6 +3,7 @@ title: "Entry #3: I wrote one page of rules. Then I broke the first one."
 date: 2026-12-21
 summary: "The money app got finished anyway. I ran nine test sessions to find out if that was luck."
 tags: [rules-file, money-app]
+tools: [claude-code]
 draft: false
 updated: 2026-12-22
 searchTitle: "Rules for building an app with AI when you can't code"
