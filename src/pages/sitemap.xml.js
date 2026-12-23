@@ -11,6 +11,7 @@ export async function GET(context) {
     { path: '/journal/', changed: newest },
     { path: '/about/' },
     { path: '/subscribe/' },
+    { path: '/privacy/' },
     ...entries.map((e) => ({ path: `/journal/${e.id}/`, changed: day(e.data.updated ?? e.data.date) })),
   ];
   const rows = pages.map(({ path, changed }) => {

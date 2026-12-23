@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { googleAnalyticsId } from '../data/analytics';
+---
+<Base title="Privacy" description="What growingember.com collects, who handles it, and how to say no.">
+  <div class="wrap page">
+    <div class="read">
+      <h1>Privacy</h1>
+      <div class="prose">
+        <p>Last changed December 22, 2026.</p>
+
+        <h2>If you subscribe</h2>
+        <p>
+          Your email address goes to Kit, the service that sends the Monday email. It's used for that email
+          and the free rules file. I don't sell it or give it away. Every email has an unsubscribe link. Kit's own{' '}
+          <a href="https://kit.com/privacy">privacy policy</a> covers how it stores your address and measures
+          whether emails are opened.
+        </p>
+
+        {googleAnalyticsId && (
+          <Fragment>
+            <h2>If you just read</h2>
+            <p>
+              This site uses Google Analytics to count visits, see which pages people open, how long they stay,
+              and which site sent them. Google uses cookies for this, and it gets technical details such as your
+              browser, device and rough location. I see totals, not names. The advertising features are turned off.
+            </p>
+            <p>
+              In the European Economic Area, the UK and Switzerland, the counting cookies are off. Google still
+              gets basic signals without cookies. Google explains{' '}
+              <a href="https://policies.google.com/technologies/partner-sites">how it uses this information</a>.
+            </p>
+
+            <h2>How to say no</h2>
+            <p>
+              Open <a href="/#dont-count-me">this link</a> once in each browser you use, and your visits stop
+              being counted. Browsers that send a "do not track" or "global privacy control" signal aren't counted
+              either. Google also has an <a href="https://tools.google.com/dlpage/gaoptout">opt-out add-on</a>.
+            </p>
+          </Fragment>
+        )}
+
+        <h2>Where the site lives</h2>
+        <p>
+          The pages are stored on GitHub Pages. GitHub records visitors' IP addresses for security, as its{' '}
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>{' '}
+          describes.
+        </p>
+
+        <h2>Questions</h2>
+        <p>
+          Write to <a href="mailto:hello@growingember.com">hello@growingember.com</a>, and I'll also delete your
+          email address if you ask.
+        </p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 3.5rem; }
+  h1 { margin-bottom: 1.75rem; }
+</style>

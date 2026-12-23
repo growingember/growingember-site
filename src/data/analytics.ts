@@ -1,4 +1,3 @@
-// Visitor counting with Umami (cloud.umami.is). No cookies, no names.
-// Paste the "Website ID" from Umami between the quotes. While it is empty, nothing is counted
-// and no counting code is added to the site.
-export const umamiWebsiteId = '';
+// Google Analytics "Measurement ID". It is public on every page and is not a password.
+// Empty it ('') to switch visitor counting off.
+export const googleAnalyticsId = 'G-VWW8PTRF6M';

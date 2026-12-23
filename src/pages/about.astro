@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Subscribe from '../components/Subscribe.astro';
-import { umamiWebsiteId } from '../data/analytics';
 ---
 <Base title="About" description="Who writes Growing Ember, and why.">
   <div class="wrap page">
@@ -29,12 +28,6 @@ import { umamiWebsiteId } from '../data/analytics';
         <p>
           You can reach me at <a href="mailto:hello@growingember.com">hello@growingember.com</a>.
         </p>
-        {umamiWebsiteId && (
-          <p>
-            This site counts visits and how long pages stay open, so I know what's worth writing. It uses no
-            cookies for that, and it doesn't know who you are.
-          </p>
-        )}
       </div>
       <Subscribe />
     </div>

@@ -1,54 +1,39 @@
 ---
-// Counts visits, and how long each page is really on screen.
-// Umami's own visit length skips people who read one page and leave, so the script below adds:
-//   "Time on page"  seconds, with the page. Sent each time the page is hidden or closed, so add them up.
-//   "Stayed 30 seconds" / "Stayed 2 minutes" / "Stayed 5 minutes"  once per page view.
-// To stop counting your own visits, open https://growingember.com/#dont-count-me once in each browser.
-import { umamiWebsiteId } from '../data/analytics';
+// Google Analytics: visits, and how long each page is really on screen.
+// Only runs on growingember.com, and not for browsers that ask not to be tracked.
+// To stop counting a browser, open https://growingember.com/#dont-count-me in it once.
+import { googleAnalyticsId } from '../data/analytics';
+
+// Visitors here get no counting cookies: these places ask for permission first, and this site doesn't ask.
+const askFirst = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
 ---
-{umamiWebsiteId && (
-  <script is:inline>
-    if (location.hash === '#dont-count-me') {
-      try { localStorage.setItem('umami.disabled', '1'); } catch {}
-    }
-  </script>
-  <script
-    is:inline
-    defer
-    src="https://cloud.umami.is/script.js"
-    data-website-id={umamiWebsiteId}
-    data-domains="growingember.com,www.growingember.com"
-    data-exclude-search="true"
-    data-do-not-track="true"
-  ></script>
-  <script is:inline>
+{googleAnalyticsId && (
+  <script is:inline define:vars={{ id: googleAnalyticsId, askFirst }}>
     (() => {
-      const page = location.pathname;
-      const marks = [[30, 'Stayed 30 seconds'], [120, 'Stayed 2 minutes'], [300, 'Stayed 5 minutes']];
-      let since = document.visibilityState === 'visible' ? performance.now() : null;
-      let total = 0;
-      let sent = 0;
-      const seconds = () => (total + (since === null ? 0 : performance.now() - since)) / 1000;
-      const send = (name, data) => window.umami?.track(name, { page, ...data });
+      let off = false;
+      try {
+        if (location.hash === '#dont-count-me') localStorage.setItem('dont-count-me', '1');
+        off = localStorage.getItem('dont-count-me') === '1';
+      } catch {}
+      if (off || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+      if (!/^(www\.)?growingember\.com$/.test(location.hostname)) return;
 
-      setInterval(() => {
-        while (since !== null && marks.length && seconds() >= marks[0][0]) send(marks.shift()[1]);
-      }, 1000);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      const noAds = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+      gtag('consent', 'default', { ...noAds, analytics_storage: 'denied', region: askFirst });
+      gtag('consent', 'default', { ...noAds, analytics_storage: 'granted' });
+      gtag('js', new Date());
 
-      const pause = () => {
-        if (since === null) return;
-        total += performance.now() - since;
-        since = null;
-        const extra = Math.round(total / 1000) - sent;
-        if (extra < 1) return;
-        sent += extra;
-        send('Time on page', { seconds: extra });
-      };
-      const resume = () => { if (since === null) since = performance.now(); };
+      // Send the page address without anything private that might follow the "?". Campaign tags stay.
+      const page = new URL(location.origin + location.pathname);
+      for (const [key, value] of new URLSearchParams(location.search)) if (key.startsWith('utm_')) page.searchParams.set(key, value);
+      gtag('config', id, { page_location: page.href, allow_google_signals: false, allow_ad_personalization_signals: false });
 
-      document.addEventListener('visibilitychange', () => (document.visibilityState === 'hidden' ? pause() : resume()));
-      addEventListener('pagehide', pause);
-      addEventListener('pageshow', () => { if (document.visibilityState === 'visible') resume(); });
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.append(tag);
     })();
   </script>
 )}
