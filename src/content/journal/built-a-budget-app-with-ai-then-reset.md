@@ -26,7 +26,7 @@ I had kept step one small on purpose: a single page showing this month's spendin
 
 I could have stopped there. Instead I asked for everything a popular budgeting app does, because I figured it's easier to remove features than to think of them.
 
-So the work went wide. Up to six AI builders ran at once, and another one checked each piece before it went in. Search, goals, budgets, a phone layout. I asked "how much longer" twice. Once I typed "do it in 5 minutes."
+So the work went wide. Up to six AI builders ran at once, and another one checked each piece before it went in. Search, goals, budgets, a phone layout. I kept asking how much longer it would take. Once I told them to finish in five minutes.
 
 One page became nine tabs. I opened it, said it looked nothing like the app I wanted, and nine became five. In a single day the checks went from 56 to 851.
 
@@ -40,7 +40,7 @@ And I couldn't have told you which screen I'd open in the morning.
 
 A check can tell you that a thing works. It can't tell you that you needed it.
 
-It wasn't only the app, either. Around it I had built a whole company to run it: a team of agents, 171 skills, the same rules copied into six files, and a plan for a game-style office where I could watch them all work. The money tracker, the one thing I'd said I needed, was step 7 of 9. When I was asked what I'd lose if the office never got built, my answer was "nothing I need right now."
+It wasn't only the app, either. Around it I had built a whole company to run it: a team of agents, 171 skills, the same rules copied into six files, and a plan for a game-style office where I could watch them all work. The money tracker, the one thing I'd said I needed, was step 7 of 9. When I was asked what I'd lose if the office never got built, I picked the answer that said I didn't need it right now.
 
 In Entry #1 I said I always switch before anyone sees anything. This was the same habit in a better outfit. I had built so much that there was nothing clear to show.
 
