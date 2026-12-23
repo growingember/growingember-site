@@ -1,80 +1,71 @@
 ---
-title: "Entry #2: I built a budget app with AI, then reset everything"
+title: "Entry #2: 851 tests passed. I deleted the app."
 date: 2026-12-20
-summary: "I built a budget app with AI and no coding background. 851 checks passed. Then I typed one sentence that ended the whole project."
-tags: [reset, money-app, building-with-ai]
+summary: "One page became nine tabs in a day. Every check was green, and I still couldn't say which screen I'd open in the morning."
+tags: [reset, money-app]
 draft: false
+updated: 2026-12-22
+searchTitle: "I built a budget app without coding, then deleted it"
+share: /share/851-green-checks.jpg
+shareAlt: "Ember, looking puzzled, in a tray of green check marks, facing five app screens"
 ---
 
-Saturday night, my money app had 851 automated checks. Every one of them was green.
+On Saturday night my money app had 851 automated checks, and every one of them was green.
 
-Six AI builders had been working side by side all evening. Search. Goals. Budgets. A phone layout. I'd asked "how much longer" twice. Once I typed "do it in 5 minutes." The honest answer was no.
+Then I typed: "I really don't know what I need to look at."
 
-Then I typed something else:
+That sentence ended the project.
 
-"I really don't know what I need to look at."
+## It started as one page
 
-This is the week I tried to build a budget app with AI, with no coding background, and how that one sentence ended it.
+I had kept step one small on purpose: a single page showing this month's spending by category. I connected a real bank for the first time, and two years of history came in on the first try. By Saturday afternoon the page matched my old spreadsheet, row by row.
 
-## The plan that kept growing
+![Ember, looking puzzled, between one small app page on the left and a wobbly stack of nine pages on the right](./images/one-page-nine-tabs.jpg)
 
-Last Monday, in [Entry #1](/journal/what-im-building-and-why/), I made two promises. No new features, just a map. And the next entry on time.
+*Step one is the small one on the left.*
 
-Entry #1 went up Friday morning. By Friday night I had rewritten the plan three times.
+I could have stopped there. Instead I asked for everything a popular budgeting app does, because I figured it's easier to remove features than to think of them.
 
-The last version had a team of AI agents, a game-style office where I could watch them work, and a home base to run it all. The money tracker, the one thing I'd said I needed, was step 7 of 9.
+So the work went wide. Up to six AI builders ran at once, and another one checked each piece before it went in. Search, goals, budgets, a phone layout. I asked "how much longer" twice. Once I typed "do it in 5 minutes."
 
-So my AI cofounder asked me one question: what would you actually lose if the office never got built?
+One page became nine tabs. I opened it, said it looked nothing like the app I wanted, and nine became five. In a single day the checks went from 56 to 851.
 
-I tapped: nothing I need right now.
+## Every light was green
 
-The office was parked. Money moved to step 1. That should have been the end of the over-planning.
+And I couldn't have told you which screen I'd open in the morning.
 
-## One page became nine tabs
+![Ember, looking puzzled, sitting in a tray of green marbles with check marks, facing five different app screens](./images/851-green-checks.jpg)
 
-Step 1 was small on purpose. One page: this month's spending by category.
+*851 green checks, five screens, and no idea which one to open.*
 
-And for a moment it stayed that small. I connected a real bank for the first time, the step I'd treated as risky and one-way, and two years of history came in on the first try. By Saturday afternoon the page matched my old spreadsheet row by row.
+A check can tell you that a thing works. It can't tell you that you needed it.
 
-But then I asked for everything a popular budgeting app does. My reasoning: it's easier to remove features than to think of them.
+It wasn't only the app, either. Around it I had built a whole company to run it: a team of agents, 171 skills, the same rules copied into six files, and a plan for a game-style office where I could watch them all work. The money tracker, the one thing I'd said I needed, was step 7 of 9. When I was asked what I'd lose if the office never got built, my answer was "nothing I need right now."
 
-So the builders went wide. Up to six at once, each one's work reviewed by a separate AI checker before it went in. One page became nine tabs. I opened it, said it looked nothing like the app I wanted, and nine became five. The checker kept sending work back. In a single day the automated checks went from 56 to 851.
+In Entry #1 I said I always switch before anyone sees anything. This was the same habit in a better outfit. I had built so much that there was nothing clear to show.
 
-## "What do I look at?"
+## Two words
 
-Every check was green. But I couldn't tell you which screen I'd open in the morning.
+So I typed: reset everything.
 
-A long feature list doesn't tell you where to look. I had built the answers before I'd asked the question.
+The first reset archived all of it and kept one short page of rules. Then I did it again. The second reset put everything into one folder called "Reset 1", and then I deleted the folder.
 
-When my AI asked how the session felt, I tapped one word: frustrating.
+Three things survived: this website, the notes these entries come from, and a list of lessons.
 
-And it wasn't only the app. Around it I'd built a whole company to run it: a team of agents, 171 skills, the same rules copied into six files. Every day it got more complicated, and I kept hitting my AI usage limit just keeping it going.
+## What broke on the way down
 
-In Entry #1 I said I never tested my ideas, because I switched before anyone saw anything. This week I found another way to do the same thing: build so much that there's nothing clear to show.
+**The backup that copied too much.** I installed a cloud sync app to keep the project safe, and I was told nothing private was going up. It was uploading the whole folder, private files included, and it had to be stopped twice.
 
-So I typed two words: reset everything.
+**The service that was already dead.** My first plan was built on a bank-data product that had shut down in July. Its help pages were still online, so the research never caught it. I caught it right before signing up.
 
-Then I did it again. The first reset archived all of it and kept one short page of rules. The second put everything in one folder called "Reset 1". Then I deleted the folder.
+**The promise.** Last week I said no new features. That lasted one day.
 
-What I kept is small: this website, the notes these entries come from, and a list of lessons.
+## Before you build the next thing
 
-## What broke along the way
-
-The best one was a backup tool. I installed a cloud sync app to keep the project safe, and it started uploading the whole folder, private files included. My AI had looked once and told me nothing private was going up. It had to be stopped twice before the setting was fixed. I was annoyed, but I'd half expected it.
-
-Two more:
-
-- **A dead service.** The bank-data service my first plan was built on had shut down that product back in July. Its help pages were still online, so the research never noticed. I caught it right before signing up.
-- **The priciest model for everything.** Every agent, even the one that only checks text against a list, ran on the most expensive AI model.
-
-And the first promise: broken. "No new features" lasted one day.
-
-## If you're building with AI and can't code
-
-- Decide what you'll look at before you build the thing that shows it.
-- Passing checks prove the code works. They don't prove you needed it.
-- Before you rely on any outside service, check that it's still alive.
-- Before you open a sync or backup tool, name the folders it must never touch.
+- Decide what you'll look at first, then build only that.
+- A passing check means it works. It doesn't mean you need it.
+- Before you rely on a service, make sure it's still alive.
+- Before you turn on a backup, name the folders it must never touch.
 
 ## The numbers
 
@@ -88,9 +79,7 @@ And the first promise: broken. "No new features" lasted one day.
 
 ## Next week
 
-The first thing I built after the reset is small: one script that takes notes on each work session, so these entries come from what actually happened.
-
-As for the one thing to build next, I haven't picked it yet. That's the whole quest this week: pick one, and make it small enough to finish.
+One quest: pick one thing, and make it small enough to finish.
 
 Next Monday. On time.
 

@@ -17,23 +17,26 @@ Built with [Astro](https://astro.build), stored on GitHub, published free by Git
    summary: "One line that shows under the title in lists and in the RSS feed."
    tags: [tools, setbacks]
    draft: true
+   searchTitle: "Plain title for Google, under 60 characters"
+   share: /share/my-picture.jpg
+   shareAlt: "What the share picture shows"
    ---
    ```
 
    - `date` is the Monday it goes out, written year-month-day.
    - `draft: true` keeps it off the live site while you work on it.
+   - `share` is the picture people see when the entry is shared: 1200 x 630, saved in `public/share/`. Leave it out to use the general one.
+   - Rewriting an entry later? Add `updated:` with that day's date.
+   - Pictures inside the entry go in `src/content/journal/images/`: `![What it shows](./images/name.jpg)`, then a blank line and the caption in `*italics*`.
 
-3. **Write the entry** under these five headings (each starts with `## `):
+3. **Write the entry.** Use headings that tell that week's story (each starts with `## `), and end with these two:
 
    ```markdown
-   ## What I worked on this week
-   ## What I figured out
-   ## What broke
    ## The numbers
    ## Next week
    ```
 
-   The numbers: percentages and milestones only. Never real money amounts, balances or account details.
+   The numbers: milestones, and counts that aren't about money (hours, sessions, checks). Never real money amounts, percentages of them, balances or account details.
 
 4. **Preview it on your computer.** In this folder, run `npm run dev` and open <http://localhost:4321>. Drafts show here with an orange "Draft" label. The page updates every time you save.
 

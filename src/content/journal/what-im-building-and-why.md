@@ -1,53 +1,60 @@
 ---
-title: "Entry #1: What I'm building and why"
+title: "Entry #1: 58 plans on my calendar. Zero posts."
 date: 2026-12-18
-summary: "I deleted 58 calendar events that never became a single post. Then I built two things, and still missed my first Monday."
-tags: [intro, finance-dashboard, setbacks]
+summary: "I deleted months of plans and gave myself one rule: one entry every Monday. I broke it in week one."
+tags: [starting-over, money-app]
 draft: false
+updated: 2026-12-22
+searchTitle: "Building a money dashboard with no coding experience"
+share: /share/58-deleted-plans.jpg
+shareAlt: "Ember, a small flame, next to an empty December calendar and a heap of deleted plans"
 ---
 
-Earlier this month I deleted 58 events from my calendar.
+Earlier this month I deleted 58 events from my calendar. Coding hours, video shoots, gym sessions, a product launch. Months of plans, and not one of them had ever turned into a post.
 
-Coding hours. Video shoots. Gym sessions. A product launch. Months of plans. Not one of them ever turned into a post.
+![Ember, a small flame, standing beside an empty December calendar with a heap of colored plan cards on the floor](./images/58-deleted-plans.jpg)
 
-So this is me starting over. Level 1.
+*All 58 plans, off the calendar at last.*
 
-## What I worked on this week
+For years I told myself I kept picking the wrong idea. That wasn't it. I never tested a single one. Every time a plan got hard, a new one looked better, and I switched before anyone saw anything.
 
-Before making a new plan, I asked myself two simple questions.
+So I started over with one rule: one entry every Monday, even if it's rough.
 
-What do I actually enjoy? Building tools that turn messy data into something clear. It's the one thing I'd do for free.
+I broke it in week one. You're reading this four days late.
 
-What do I keep coming back to? A dashboard for my own life, like the status window that floats over the main character in the webtoons I read every night. Level. HP. Current quest.
+## A boss with a health bar
 
-So I gave myself one rule: one entry every Monday, even if it's rough. And one quest: build the first piece of that status window. Our household money.
+In the webtoons I read every night, a status window floats over the main character: level, HP, current quest. I've always come back to the idea of having one for my own life, so I'm building it, and I'm starting with our household money.
 
-I built this website in one afternoon, with no coding background. Then, over a few days, with AI doing most of the typing, I built the money dashboard. Every credit card connected, with two years of history. It updates itself every morning. And it has a boss HP bar: our total card debt, shrinking as we pay it down.
+I have no coding background. I decide what gets built, and an AI tool does most of the typing. This website took one afternoon. The money dashboard took a few days, and it now holds every credit card and two years of history, and updates itself every morning.
+
+It also has a boss. Our total card debt is an HP bar that shrinks as we pay it down.
+
+![Ember, small and smiling, facing a big grumpy purple monster with blank payment cards along its back and a full red health bar over its head](./images/the-boss.jpg)
+
+*The health bar is made up. The boss isn't.*
 
 The first time I saw every card in one place, I felt motivated. Now there's a boss to beat.
 
-## What I figured out
+## The 90-day trap
 
-For years I thought I kept failing because I picked the wrong idea. But that wasn't it. I never tested any of them. Every time a plan got hard, a new one looked better, and I switched before anyone saw anything.
+The service that connects to your bank hands over three months of history. You can ask for more, but only the very first time you connect.
 
-This time things broke constantly. But I kept going, and I wrote it down.
+I found out after connecting. Getting two years meant connecting every bank again, and since I only had 10 free connections, one default setting cost me 3 of them.
 
-The second thing I figured out came late. Halfway through the build, I realized the money dashboard is just one window. What I actually want is a whole system to run my life. I'm calling it Ember OS. And I'd started building it without a map, so I kept fixing problems a plan would have prevented. My note to myself after one session: "I could have finished everything in one organized prompt."
+## 59 green lights, 53 of them wrong
 
-## What broke
+By then the app had 59 automated checks, and all of them were green.
 
-The best one was the 90-day trap. The service that connects your bank only grabs three months of history unless you ask for more the very first time you connect. You can't change it afterwards. I found out after connecting. Getting two years meant reconnecting every bank, and that burned 3 of my 10 free connections.
+Then I made my practice spreadsheet as strict as the real one, and 53 turned red at once. They had only been passing because the practice was too easy.
 
-Lesson: before any step you can't undo, check the defaults.
+The dates were wrong too. Every one was a day early, because the code was running on New York time and the spreadsheet was running on California time.
 
-Two more:
+## If you keep starting over
 
-- **Every date was one day early.** The code ran on New York time, the spreadsheet on California time.
-- **My tests lied.** I had 59 automated checks, all green. Then I made the practice spreadsheet as strict as the real one, and 53 of them turned red at once.
-
-And the biggest one: this entry. It was supposed to go up last Monday. It didn't. The rule I gave myself in week one, broken in week one.
-
-So here it is, four days late. Rough and late still beats perfect and never.
+- Show someone the rough version before you plan a better one.
+- Before any step you can't undo, read the default settings.
+- Make your practice run as hard as the real thing.
 
 ## The numbers
 
@@ -60,7 +67,9 @@ So here it is, four days late. Rough and late still beats perfect and never.
 
 ## Next week
 
-No new features. Before I build the next window, I'm drawing the map: what Ember OS looks like as a whole, and where the money dashboard fits in it.
+Halfway through the build, I saw that the money dashboard is only one window. What I want is a whole system to run my life. I'm calling it Ember OS, and I'd started building it without a map.
+
+So: no new features. Next week I draw the map.
 
 Next Monday. On time.
 

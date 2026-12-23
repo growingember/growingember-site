@@ -12,6 +12,13 @@ const journal = defineCollection({
     tags: z.array(z.string()).default([]),
     // draft: true = visible on your computer only, never on the live site
     draft: z.boolean().default(false),
+    // The plain title Google shows. The page itself keeps the main title.
+    searchTitle: z.string().optional(),
+    // The picture shown when the entry is shared: a 1200 x 630 file in public/share/, and what it shows.
+    share: z.string().optional(),
+    shareAlt: z.string().optional(),
+    // Set this when an entry is rewritten after it was published.
+    updated: z.coerce.date().optional(),
   }),
 });
 

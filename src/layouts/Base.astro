@@ -1,5 +1,6 @@
 ---
 import { url } from '../lib/url';
+import Analytics from '../components/Analytics.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -7,15 +8,50 @@ interface Props {
   description?: string;
   // Keep a page out of search results, e.g. the subscriber thank-you page.
   noindex?: boolean;
+  // The title Google shows, when it should differ from the one on the page.
+  searchTitle?: string;
+  // The picture shown when the page is shared, and what it shows. Files live in public/share/.
+  share?: string;
+  shareAlt?: string;
+  // Set on journal entries only.
+  article?: { published: Date; updated?: Date };
 }
 
 const siteName = 'Growing Ember';
 const tagline =
   'No CS degree. Building an AI business in public, one weekly journal entry at a time.';
-const { title, description = tagline, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${siteName}` : siteName;
+const {
+  title,
+  description = tagline,
+  noindex = false,
+  searchTitle,
+  share = '/share/growing-ember.jpg',
+  shareAlt = 'Ember, a small flame holding a seedling, next to three potted plants, each taller than the last',
+  article,
+} = Astro.props;
+const fullTitle = searchTitle ?? (title ? `${title} | ${siteName}` : siteName);
+const shareTitle = title ?? siteName;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
+const shareUrl = new URL(url(share), Astro.site).href;
+
+// The same facts in the format Google reads.
+const author = { '@type': 'Person', name: 'Ember', url: new URL(url('/about/'), Astro.site).href };
+const facts = article
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      image: [shareUrl],
+      datePublished: article.published.toISOString(),
+      dateModified: (article.updated ?? article.published).toISOString(),
+      author,
+      mainEntityOfPage: canonical.href,
+    }
+  : path === url('/')
+    ? { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, url: canonical.href }
+    : null;
 
 const nav = [
   { href: url('/journal/'), label: 'Journal' },
@@ -35,11 +71,19 @@ const flame = `<svg aria-hidden="true" viewBox="0 0 32 32" width="26" height="26
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={siteName} href={url("/rss.xml")} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:image" content={shareUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {facts && <script is:inline type="application/ld+json" set:html={JSON.stringify(facts).replace(/</g, '\\u003c')} />}
     <meta name="theme-color" content="#f3f5f2" />
+    <Analytics />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

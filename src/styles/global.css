@@ -158,7 +158,10 @@ a:hover { color: var(--ink); text-decoration-color: var(--orange); }
   border-radius: 8px;
   font-size: 0.875rem;
 }
-.prose img { max-width: 100%; height: auto; border-radius: 8px; }
+.prose img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+/* The line in italics right under a picture is its caption. */
+.prose p:has(> img) { margin-bottom: 0.6rem; }
+.prose p:has(> img) + p:has(> em:only-child) { font-size: 1rem; color: var(--muted); }
 @media (max-width: 40rem) {
   .prose { font-size: 1.0625rem; }
   .prose h2 { font-size: 1.375rem; }

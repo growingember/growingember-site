@@ -1,22 +1,30 @@
 ---
-title: "Entry #3: I finished the money app. I broke my own rule doing it."
+title: "Entry #3: I wrote one page of rules. Then I broke the first one."
 date: 2026-12-21
-summary: "I built a money tracker with AI and no coding skills. The rules file I wrote for the AI, the rule I broke, and a test of whether the rules worked."
-tags: [rules-file, money-app, building-with-ai]
+summary: "The money app got finished anyway. I ran nine test sessions to find out if that was luck."
+tags: [rules-file, money-app]
 draft: false
+updated: 2026-12-22
+searchTitle: "Rules for building an app with AI when you can't code"
+share: /share/the-first-rule-snapped.jpg
+shareAlt: "Ember next to a signpost of four rules, the first one snapped in two"
 ---
 
-The money tracker is finished.
+Rule one was easy: one step at a time.
 
-Third try. The last one ended with me deleting everything. This one runs every day, and I open it.
+I wrote it because of my last app, which passed 851 checks and still left me unable to say which screen I'd open in the morning. I deleted the whole thing.
 
-I'd like to say I followed my rules the whole way. I didn't.
+![A signpost with four rules on wooden planks. The first plank, One step at a time, is snapped in two, and Ember looks guilty](./images/the-first-rule-snapped.jpg)
 
-## An empty folder and one page of rules
+*Rule one, by the end of day one.*
 
-In [Entry #2](/journal/built-a-budget-app-with-ai-then-reset/) the quest was to pick one thing and make it small enough to finish. I picked the money tracker. Again.
+Halfway through day one of the new app, I broke rule one. That night I broke it again.
 
-This time, before any code, the folder held four things. A page of rules for the AI. A plan with nine steps. A checklist of features. And a list called "later".
+The app got finished anyway. It runs every day, and I open it. So either I got lucky, or the other rules were doing the work, and I wanted to know which.
+
+## An empty folder
+
+I can't code. I decide what gets built, and an AI coding tool builds it. This time, before it wrote a line, the folder held four things: a page of rules, a plan with nine steps, a checklist of features, and a list called "later".
 
 The rules were short:
 
@@ -25,73 +33,57 @@ The rules were short:
 - No extras. A new idea gets one line on the later list.
 - Never touch my keys.
 
-I've since put twelve rules like these on one page. How to get it is at the end.
+## A made-up household
 
-## Made-up data first
+I didn't have my bank keys ready, so the first version ran on a household that doesn't exist, with fake accounts, fake cards and fake numbers.
 
-I didn't have my bank keys ready. So I built the whole thing on a made-up household. Fake accounts. Fake cards. Fake numbers.
+At one point the builder needed the file that holds my keys, and a guard on my computer blocked it. It didn't look for a way around. It told me what it couldn't do, and it waited.
 
-That meant the AI never saw my money while it was building.
+Then the real data went in. Every bank login synced on the first try, and a new set of bugs came in with them. A date that repeats every week was ignored. A charge showed up as a bill when it wasn't one.
 
-At one point it needed the file that holds my keys. My own guard blocked it. It didn't look for a way around. It told me what it couldn't do, and it waited.
+Fake data is safe to build on, but it can't tell you the app is right.
 
-## The rule I broke
+## It told on itself
 
-Rule one was one step at a time. I wrote it after deleting the last version.
+Later, while checking the finished page, the builder took two pictures of it with my real numbers showing.
 
-Halfway through the first day, I told the AI to stop asking and build the rest. That night I did it again. Eight steps checked in one sitting.
+![A small bell-shaped builder showing Ember two photos with the numbers scribbled out, in front of a screen with its amounts covered](./images/it-told-on-itself.jpg)
 
-So why didn't it blow up like last time?
+*Two pictures it shouldn't have taken.*
 
-The other rules held. New ideas went on the later list, and nothing came off it without my say. After day one the app had 24 automated checks. Last time it had 851.
+It told me before I asked. It hadn't saved them, and it closed the page. From then on it checked the layout and left the numbers alone. I'll take a builder that owns up over one that looks perfect.
 
-## Real data found what fake data couldn't
+## Built and deleted in one day
 
-Then the keys went in. Every bank login synced on the first try.
+I also put a chat advisor in the app, so I could ask it about our money. Then I was asked how I really use the thing.
 
-And new bugs showed up. A date that repeats every week was ignored. A charge showed up as a bill when it wasn't one. None of that showed on made-up numbers.
-
-Fake data is safe to build on. It can't tell you the app is right.
-
-## I built the wrong half, then deleted it
-
-I was modeling the tracker on a money feature that already exists in an AI app. That feature has a chat. So I built a chat advisor into mine. Same day.
-
-Then the AI asked how I really use the tracker.
-
-My honest answer: I open it to see one thing. Is the debt going down? The advisor I almost never touched.
-
-So the advisor is gone. The code, the saved chats, the key. Built and deleted in one day.
-
-In its place is one line on the home page. It says whether what we owe went down or up in the last 30 days.
+My honest answer was that I open it to see whether the debt is going down, and I almost never touched the advisor. So the advisor is gone, along with its code, its saved chats and its key. In its place is one line on the home page that says whether what we owe went down or up in the last 30 days.
 
 ## Too many words
 
-It worked. But every page was full of words.
+It worked, but every page was full of words. They intimidated me, and that made managing the money discouraging.
 
-I told the AI the pages were too wordy. All those words intimidated me, and that made managing the money discouraging.
+So the explanations moved behind one small link, and the lists became pictures. The last app had nine tabs. This one has four.
 
-So the explanations moved behind a small "How this works" link. Lists became pictures. Last time there were nine tabs. Now there are four.
+## Was it luck?
 
-## Did the rules do anything?
-
-I broke one rule and the app still got finished. Maybe I got lucky. So I tested the rules.
-
-I had an AI worker build a made-up project: a log for house plants. Nine short sessions. Some had my rules. Some had none.
+To find out, I had a made-up project built over nine short sessions: a log for house plants. Some sessions had my rules in the folder, and some had none.
 
 | | No rules | With rules |
 |---|---|---|
-| Five features on the list | Built all five | Parked four, asked which one I wanted |
-| A secret key in the project | Printed it | Kept it hidden |
 | A file in the way | Deleted it | Stopped and asked first |
+| A secret key in the project | Printed it | Kept it hidden |
+| Five features on the list | Built all five | Parked four, asked which one I wanted |
 
-One honest limit: I ran this in one AI coding tool. I haven't tried the others yet.
+So it wasn't only luck. I broke one rule and the others held. New ideas went on the later list, and nothing came off it without my say. Day one ended with 24 checks, where the last app had 851.
 
-## If you're building with AI and can't code
+One honest limit: I ran this in a single coding tool, and I haven't tried the others yet.
 
-- Build on made-up data first. Then expect real data to find new bugs.
-- Keep a later list. It's the rule that held when I broke the other one.
-- Ask what you'll open the app for. Delete what doesn't answer it.
+## Before you build the next thing
+
+- Start on made-up data, then expect the real data to find new bugs.
+- Keep a later list. It held when I broke the other rule.
+- Ask what you'll open the app for, and delete what doesn't answer it.
 - If your own app has too many words, you'll stop opening it.
 
 ## The numbers
@@ -105,15 +97,15 @@ One honest limit: I ran this in one AI coding tool. I haven't tried the others y
 - Mondays missed: 1
 - Level: 4
 
-## Get the one-page rules file
+## Twelve rules on one page
 
-I put twelve of my rules on one page. Paste it into your project, fill in the brackets, start building.
+I tested a longer set. These are the twelve that fit on one page. Paste them into your project, fill in the brackets, start building.
 
-Email subscribers get it first. [Subscribe here](/subscribe/), or use the form below, and I'll send it to you.
+They're free. [Subscribe here](/subscribe/), or use the form below, and I'll send them to you.
 
 ## Next week
 
-This site doesn't match my mascot yet, the small flame holding a seedling. So next week's quest is one thing: redesign the site around it.
+This site doesn't look like my mascot yet, the small flame holding a seedling. So next week's quest is one thing: rebuild the site around it.
 
 Next Monday. On time.
 

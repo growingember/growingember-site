@@ -1,0 +1,54 @@
+---
+// Counts visits, and how long each page is really on screen.
+// Umami's own visit length skips people who read one page and leave, so the script below adds:
+//   "Time on page"  seconds, with the page. Sent each time the page is hidden or closed, so add them up.
+//   "Stayed 30 seconds" / "Stayed 2 minutes" / "Stayed 5 minutes"  once per page view.
+// To stop counting your own visits, open https://growingember.com/#dont-count-me once in each browser.
+import { umamiWebsiteId } from '../data/analytics';
+---
+{umamiWebsiteId && (
+  <script is:inline>
+    if (location.hash === '#dont-count-me') {
+      try { localStorage.setItem('umami.disabled', '1'); } catch {}
+    }
+  </script>
+  <script
+    is:inline
+    defer
+    src="https://cloud.umami.is/script.js"
+    data-website-id={umamiWebsiteId}
+    data-domains="growingember.com,www.growingember.com"
+    data-exclude-search="true"
+    data-do-not-track="true"
+  ></script>
+  <script is:inline>
+    (() => {
+      const page = location.pathname;
+      const marks = [[30, 'Stayed 30 seconds'], [120, 'Stayed 2 minutes'], [300, 'Stayed 5 minutes']];
+      let since = document.visibilityState === 'visible' ? performance.now() : null;
+      let total = 0;
+      let sent = 0;
+      const seconds = () => (total + (since === null ? 0 : performance.now() - since)) / 1000;
+      const send = (name, data) => window.umami?.track(name, { page, ...data });
+
+      setInterval(() => {
+        while (since !== null && marks.length && seconds() >= marks[0][0]) send(marks.shift()[1]);
+      }, 1000);
+
+      const pause = () => {
+        if (since === null) return;
+        total += performance.now() - since;
+        since = null;
+        const extra = Math.round(total / 1000) - sent;
+        if (extra < 1) return;
+        sent += extra;
+        send('Time on page', { seconds: extra });
+      };
+      const resume = () => { if (since === null) since = performance.now(); };
+
+      document.addEventListener('visibilitychange', () => (document.visibilityState === 'hidden' ? pause() : resume()));
+      addEventListener('pagehide', pause);
+      addEventListener('pageshow', () => { if (document.visibilityState === 'visible') resume(); });
+    })();
+  </script>
+)}
