@@ -10,6 +10,7 @@ export async function GET(context) {
     { path: '/', changed: newest },
     { path: '/journal/', changed: newest },
     { path: '/tools/' },
+    { path: '/rules-file-pack/' },
     { path: '/about/' },
     { path: '/subscribe/' },
     { path: '/privacy/' },

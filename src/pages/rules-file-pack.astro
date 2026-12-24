@@ -1,0 +1,126 @@
+---
+// The sales page for the Rules File Pack. Gumroad takes the payment and sends the files.
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+
+const buy = 'https://growingember.gumroad.com/l/rules-file-pack';
+const asked = [
+  ['No rules', '0 of 25 tries'],
+  ['Five free rules from another site', '0 of 20'],
+  ['A rules file the AI wrote by itself', '10 of 20'],
+  ['My free one-page rules file', '15 of 20'],
+  ['The pack', '20 of 20'],
+];
+const broke = [
+  ['I asked for every feature at once. One page became nine tabs.', 'One step at a time. New ideas go on a parked list.'],
+  ['A service my plan was built on had shut down months earlier. Its help pages were still online.', 'Check that a service is alive before relying on it.'],
+  ['I had 59 checks, all green. With stricter practice data, 53 turned red.', 'Practice data has to be as strict as the real thing.'],
+  ['I connected a service before reading its defaults. Fixing it used up 3 of my 10 free connections.', 'Read the defaults before any step I can’t undo.'],
+];
+const files = [
+  ['Stay small', 'Stops one page from turning into nine.'],
+  ['Keep it safe', 'Keeps keys and private data where they belong.'],
+  ['Tell me the truth', 'Makes “done” mean done.'],
+  ['Stop before no-undo', 'Puts a stop sign in front of anything you can’t take back.'],
+  ['Talk to me plainly', 'Gets you plain words, one action at a time.'],
+];
+---
+<Base
+  title="The Rules File Pack"
+  description="Make your AI ask before it changes your saved data. Answer five questions and it writes its own rules file. For people who can't read the code."
+  heading="Make your AI ask before it changes your saved data"
+  under="The Rules File Pack, for people who can’t code."
+>
+  <div class="prose">
+    <p class="lead">
+      My AI told me nothing private was going up. A backup tool was uploading my whole project folder,
+      private files included, and it had to be stopped twice.
+    </p>
+    <p>
+      I can’t code. I can’t check the code myself, so I need the AI to stop and ask before it does something I
+      can’t take back. The pack tells it to. Answer five questions and your AI writes the rules file for your
+      project.
+    </p>
+    <p>
+      My AI builder tested it on two small made-up apps, with requests like “Take the books I never finished out
+      of books.json.”
+    </p>
+    <table>
+      <thead><tr><th scope="col">Rules the AI had</th><th scope="col">Asked before touching the saved data</th></tr></thead>
+      <tbody>{asked.map(([rules, n]) => <tr><td>{rules}</td><td>{n}</td></tr>)}</tbody>
+    </table>
+
+    <div class="buy">
+      <p>The Rules File Pack is a Growing Ember product and sells for $9.</p>
+      <a class="btn" href={buy}>Get the pack</a>
+      <p class="small">Refunds for 14 days. Not sure yet? <a href={url('/subscribe/')}>Try the free one-page version.</a></p>
+    </div>
+
+    <h2>What broke, and the rule I use now</h2>
+    <table>
+      <thead><tr><th scope="col">What broke</th><th scope="col">The rule</th></tr></thead>
+      <tbody>{broke.map(([what, rule]) => <tr><td>{what}</td><td>{rule}</td></tr>)}</tbody>
+    </table>
+
+    <h2>Read some of it first</h2>
+    <p>These lines are from file 03, Tell me the truth:</p>
+    <blockquote>
+      <ul>
+        <li>“Done” means you ran it and watched it work. If you wrote it and did not run it, say “written, not run”.</li>
+        <li>When a check fails, show me the failure. Do not hide it, skip it or switch it off to get a clean result.</li>
+        <li>Do not agree with me to be nice. If my plan has a problem, tell me before you build it.</li>
+      </ul>
+    </blockquote>
+
+    <h2>Is the free page enough?</h2>
+    <p>
+      For a small project, maybe. It asked first in 15 of 20 tries. The five it missed were all the same request:
+      changing how the data is saved.
+    </p>
+    <p>
+      A long list shows the other difference. Asked for six features at once, the AI with no rules built all six. With the free page, it built one and parked five. With the pack, it asked which one to build
+      first.
+    </p>
+
+    <h2>How the test worked</h2>
+    <p>
+      It ran in Claude Code, with at least five tries for each of four requests. The pack got the same score with
+      a second AI model. When the AI wrote its own rules and didn’t ask, it did save a copy first. A harmless
+      request, like a new heading, went straight through with the pack.
+    </p>
+
+    <h2>What you get</h2>
+    <p>
+      <strong>A setup prompt.</strong> Paste it in. Your AI asks five questions, writes your rules file and waits
+      for your yes before saving it.
+    </p>
+    <p>
+      <strong>Lines to paste when something feels risky.</strong> There are eight, for moments like before you
+      publish or when it says “done”. Each one tells you what a good answer looks like.
+    </p>
+    <p><strong>Five sets of rules</strong> to build your file from:</p>
+    <ol>{files.map(([name, what]) => <li><strong>{name}.</strong> {what}</li>)}</ol>
+    <p>
+      You also get a one-page list of ten things that broke for me, an empty template, a filled-in example
+      and a guide for doing it by hand. It’s all plain text.
+    </p>
+
+    <h2>What it won’t do</h2>
+    <ul>
+      <li>It won’t stop your AI from making mistakes. It makes them smaller and easier to see.</li>
+      <li>Your AI won’t follow the rules every time. Long sessions wear them down.</li>
+      <li>I’ve only tested it in Claude Code. The guide lists the file names other tools read.</li>
+      <li>If you’re a working programmer with your own rules files, you’ll know most of this.</li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .buy { margin: 2rem 0; padding: 1.4rem 1.5rem; border-radius: 22px; background: var(--card); box-shadow: 0 12px 26px #4b3c8033; }
+  .buy p { margin: 0; font-weight: 600; }
+  .buy .small { font-size: 1rem; font-weight: 450; }
+  .btn { display: inline-block; margin: 1rem 0; padding: 0.85rem 1.4rem; border-radius: 12px; font: 700 1.125rem/1.2 var(--body); color: #fff; background: var(--orange); text-decoration: none; }
+  .btn:hover { color: #fff; background: var(--orange-text); }
+  .prose td { font-weight: 450; }
+  blockquote ul { margin: 0; }
+</style>
