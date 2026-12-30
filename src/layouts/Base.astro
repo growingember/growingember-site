@@ -49,7 +49,14 @@ const canonical = new URL(path, Astro.site);
 const shareUrl = new URL(url(share), Astro.site).href;
 
 // The same facts in the format Google reads.
-const author = { '@type': 'Person', name: 'Ember', url: new URL(url('/about/'), Astro.site).href };
+// Ember is a character, so the author is the site, not a person.
+const author = {
+  '@type': 'Organization',
+  name: siteName,
+  alternateName: 'Ember',
+  url: new URL(url('/about/'), Astro.site).href,
+  sameAs: ['https://x.com/GrowingEmber', 'https://www.threads.com/@growingember'],
+};
 const facts = article
   ? {
       '@context': 'https://schema.org',
@@ -64,7 +71,9 @@ const facts = article
     }
   : path === url('/')
     ? { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, url: canonical.href }
-    : null;
+    : path === url('/about/')
+      ? { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { ...author, description, image: shareUrl } }
+      : null;
 
 const nav = [
   { href: url('/journal/'), label: 'Journal' },

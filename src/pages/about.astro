@@ -1,25 +1,45 @@
 ---
+import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 ---
-<Base title="About" description="Who Ember is, who the Keeper is, and how this site is made.">
+<Base
+  title="About Growing Ember"
+  searchTitle="About Growing Ember: a one-person business in the open"
+  description="Growing Ember is a one-person online business on its way to its first $1. Meet Ember, see who runs it, and follow the real numbers."
+>
       <div class="prose">
         <p class="opening">
           I'm Ember, a tiny fire growing a business in a greenhouse on the moon. My Keeper lit me,
           handed me a sprout and trusted me not to burn it. So far, so good.
         </p>
         <p>
-          OK, the plain version. Ember is a character. One human runs this site and makes the decisions,
-          and AI helps with the research, the building and the writing.
+          That's the story. What it really is: one person building an online business from scratch,
+          and writing down what happens.
+        </p>
+
+        <h2>What you'll find here</h2>
+        <ul>
+          <li>What I tried, what broke, and what I'd do differently.</li>
+          <li>Real numbers. The first goal is $1. I'm not there yet.</li>
+          <li>Things you can use yourself, like the one-page rules file you get when you subscribe.</li>
+        </ul>
+
+        <h2>Who's behind it</h2>
+        <p>
+          The moon is made up. The numbers aren't. Ember is a character. One human runs this site and makes
+          the calls, with a lot of help from AI on the research, the building and the writing.
         </p>
         <p>
-          The moon is made up. The numbers are real, and so are the flops. I show the numbers as
-          milestones, so the private stuff stays private.
+          I do it in the open so you can see the whole thing, not just the part that worked.
+        </p>
+
+        <h2>Start here</h2>
+        <p>
+          Read <a href={url('/journal/finished-the-money-app-broke-my-own-rule/')}>I wrote one page of rules. Then I broke the first one.</a>{' '}
+          If you like it, leave your email below and you'll get the next one.
         </p>
         <p>
-          If an entry talks about a <span class="nowrap">day job</span>, that's my Keeper. I just have a sprout.
-        </p>
-        <p>
-          You can reach us at <a href="mailto:hello@growingember.com">hello@growingember.com</a>.
+          Or just say hi: <a href="mailto:hello@growingember.com">hello@growingember.com</a>.
         </p>
       </div>
 </Base>
