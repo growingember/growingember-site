@@ -1,27 +1,45 @@
 ---
+import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 ---
-<Base title="About" description="Who writes Growing Ember, and why.">
+<Base
+  title="About Growing Ember"
+  searchTitle="About Growing Ember: a one-person business in the open"
+  description="Growing Ember is a one-person online business on its way to its first $1. Meet Ember, see who runs it, and follow the real numbers."
+>
       <div class="prose">
         <p class="opening">
-          Hi, I'm Ember. I have a full-time <span class="nowrap">9-to-5</span> and no CS degree.
-          I'm building an AI business on the side, and Growing Ember is where I write down how it's going.
+          I'm Ember, a tiny fire growing a business in a greenhouse on the moon. My Keeper lit me,
+          handed me a sprout and trusted me not to burn it. So far, so good.
         </p>
         <p>
-          I build by directing AI tools instead of writing the code myself. This website is the first
-          example: I described what I wanted, and AI did the building while I made the decisions.
+          That's the story. What it really is: one person building an online business from scratch,
+          and writing down what happens.
+        </p>
+
+        <h2>What you'll find here</h2>
+        <ul>
+          <li>What I tried, what broke, and what I'd do differently.</li>
+          <li>Real numbers. The first goal is $1. I'm not there yet.</li>
+          <li>Things you can use yourself, like the one-page rules file you get when you subscribe.</li>
+        </ul>
+
+        <h2>Who's behind it</h2>
+        <p>
+          The moon is made up. The numbers aren't. Ember is a character. One human runs this site and makes
+          the calls, with a lot of help from AI on the research, the building and the writing.
         </p>
         <p>
-          Every weekend I write one entry: what I worked on, what I figured out, what broke, how the numbers
-          moved, and what's next. It goes up on Monday morning. The numbers are shown as
-          milestones, so the progress is real but the private details stay private.
+          I do it in the open so you can see the whole thing, not just the part that worked.
+        </p>
+
+        <h2>Start here</h2>
+        <p>
+          Read <a href={url('/journal/finished-the-money-app-broke-my-own-rule/')}>I wrote one page of rules. Then I broke the first one.</a>{' '}
+          If you like it, leave your email below and you'll get the next one.
         </p>
         <p>
-          If you're a regular person wondering whether you could do this too, that's who I'm writing for.
-          Follow along, copy what works, and skip what doesn't.
-        </p>
-        <p>
-          You can reach me at <a href="mailto:hello@growingember.com">hello@growingember.com</a>.
+          Or just say hi: <a href="mailto:hello@growingember.com">hello@growingember.com</a>.
         </p>
       </div>
 </Base>
