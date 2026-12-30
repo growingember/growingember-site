@@ -54,7 +54,7 @@ It doesn't say what to do when one spreadsheet turns into five. I think I can gu
 
 ## So, one
 
-I want the donation one to go first. Groups usually send those statements by January 31, and I couldn't find a free spreadsheet that prints one for every donor.
+I want the donation one to go first. Groups usually send those statements by January 31, and the free spreadsheets I found make them one donor at a time.
 
 It only had room for 100 donors, so I made it hold 250. Then I filled it with 5,000 made-up gifts and checked all 241 statements against a separate calculation. Every one matched. That's 241 very accurate letters to people who don't exist.
 
