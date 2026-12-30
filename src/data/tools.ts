@@ -8,7 +8,7 @@ export const tools: Record<string, Tool> = {
     url: 'https://claude.com/claude-code',
     what: 'The AI tool that writes the code while I make the decisions.',
   },
-  kit: { name: 'Kit', url: 'https://kit.com', what: 'Sends the Monday email and the free rules file.' },
+  kit: { name: 'Kit', url: 'https://kit.com', what: 'Sends my emails and the free rules file.' },
   astro: { name: 'Astro', url: 'https://astro.build', what: 'What this website is built with.' },
   'github-pages': { name: 'GitHub Pages', url: 'https://pages.github.com', what: 'Puts this website online for free.' },
 };
