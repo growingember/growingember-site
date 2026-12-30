@@ -20,6 +20,8 @@ const journal = defineCollection({
     shareAlt: z.string().optional(),
     // Names from src/data/tools.ts, shown at the end of the entry under "Tools I used for this entry".
     tools: z.array(z.string().refine((id) => id in tools, 'not in src/data/tools.ts')).default([]),
+    // false = leave out the Rules File Pack box at the end, for entries that already link to a product in the story.
+    pack: z.boolean().default(true),
     // Set this when an entry is rewritten after it was published.
     updated: z.coerce.date().optional(),
   }),
