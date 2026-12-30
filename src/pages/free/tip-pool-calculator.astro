@@ -1,0 +1,105 @@
+---
+import Product from '../../layouts/Product.astro';
+const product = {
+  name: 'Tip Pool Workbook',
+  line: 'Every shift, all pay period, for up to 40 people. Print a slip for each person.',
+  price: 19,
+  href: 'https://growingember.gumroad.com/l/tip-pool-workbook',
+  shots: [
+    { src: '/free/tip-pool-1.png', alt: 'Hours page: one row for each person on each shift, with their share of the tips filled in' },
+    { src: '/free/tip-pool-2.png', alt: 'Payday page: each person’s shifts, hours, tips and tips an hour' },
+  ],
+};
+---
+<Product
+  title="Tip Pool Calculator: Split Tips by Hours or Points"
+  description="Free tip pool calculator. Type the tips and each person's hours, and get shares that add up to the cent. No sign-up."
+  heading="Tip pool calculator"
+  under="Split tips by hours, points or both. It always adds up to the cent."
+  product={product}
+>
+  <form slot="tool" id="tip-form" onsubmit="return false">
+    <div class="fields">
+      <div class="field"><label for="pool">Tips to share ($)</label><input id="pool" type="number" inputmode="decimal" min="0" step="0.01" value="698.35" /></div>
+      <div class="field">
+        <label for="method">Split by</label>
+        <select id="method"><option value="both">Hours and points</option><option value="hours">Hours only</option><option value="points">Points only</option></select>
+      </div>
+    </div>
+    <table class="people">
+      <thead><tr><th scope="col">Name</th><th scope="col">Hours</th><th scope="col" class="pts">Points</th><th scope="col">Share</th></tr></thead>
+      <tbody id="people"></tbody>
+    </table>
+    <p><button type="button" class="btn" id="add">Add a person</button> <button type="button" class="btn" id="copy">Copy the split</button></p>
+    <div class="result" aria-live="polite"><strong id="total"></strong><span id="note"></span></div>
+  </form>
+
+  <h2>How the split works</h2>
+  <p>Each person’s hours are multiplied by their points. Their share of that total is their share of the tips.</p>
+  <table>
+    <thead><tr><th scope="col">Person</th><th scope="col">Hours × points</th><th scope="col">Share of $698.35</th></tr></thead>
+    <tbody>
+      <tr><td>Ana, server</td><td>6.5 × 10 = 65</td><td>$206.33</td></tr>
+      <tr><td>Ben, server</td><td>6 × 10 = 60</td><td>$190.46</td></tr>
+      <tr><td>Cleo, bartender</td><td>7 × 10 = 70</td><td>$222.20</td></tr>
+      <tr><td>Dev, busser</td><td>5 × 5 = 25</td><td>$79.36</td></tr>
+    </tbody>
+  </table>
+  <p>Rounding each share by itself can leave the pool a few cents over or short. This calculator hands the odd cents out in order, so the shares always match the pool.</p>
+
+  <h2>Who can’t be in the pool</h2>
+  <ul>
+    <li><strong>Managers and supervisors</strong> can’t take tips from a pool. Neither can an owner with at least 20% of the business who helps run it. A manager can keep a tip for service they gave alone. <a href="https://www.dol.gov/agencies/whd/fact-sheets/15b-managers-supervisors-tips-flsa">Department of Labor, Fact Sheet 15B</a></li>
+    <li><strong>Cooks and dishwashers</strong> can’t be in the pool if you count tips toward anyone’s minimum wage. If everyone gets the full minimum wage first, they can. <a href="https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa">Fact Sheet 15</a></li>
+  </ul>
+  <p>These are the federal rules. Your state may be stricter.</p>
+
+  <h2>What the workbook adds</h2>
+  <ul>
+    <li>Keeps every shift, so payday is one page of totals</li>
+    <li>Sets each role’s points once, and gives managers $0 on their own</li>
+    <li>Warns you about a shift that doesn’t add up, a name typed twice or a missing row</li>
+    <li>Prints a slip for anyone who asks how their tips were worked out</li>
+  </ul>
+  <h2>What it won’t do</h2>
+  <p>It doesn’t connect to your register or run payroll. You type the tips and hours. It isn’t legal advice.</p>
+</Product>
+
+<script>
+  import { splitTips, money, type Person } from '../../lib/calculators';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const body = $<HTMLTableSectionElement>('people'), pool = $<HTMLInputElement>('pool'), method = $<HTMLSelectElement>('method');
+  const row = (name = '', hours = '', points = '10') => {
+    const tr = body.insertRow();
+    for (const [label, type, value, cls] of [['Name', 'text', name, ''], ['Hours', 'number', hours, ''], ['Points', 'number', points, 'pts']]) {
+      const td = tr.insertCell(); td.className = cls;
+      const input = Object.assign(document.createElement('input'), { type, value });
+      input.setAttribute('aria-label', label);
+      if (type === 'number') Object.assign(input, { min: '0', step: 'any', inputMode: 'decimal' });
+      td.append(input);
+    }
+    tr.insertCell();
+    return tr;
+  };
+  const read = (): Person[] => [...body.rows].map((tr) => {
+    const [n, h, p] = [...tr.querySelectorAll('input')].map((i) => i.value);
+    return { name: n, hours: Math.max(0, +h || 0), points: Math.max(0, +p || 0) };
+  });
+  const draw = () => {
+    const amount = Math.max(0, +pool.value || 0);
+    const out = splitTips(amount, read(), method.value as 'both');
+    out.forEach((p, i) => (body.rows[i].cells[3].textContent = money(p.share)));
+    document.querySelectorAll<HTMLElement>('.pts').forEach((e) => (e.hidden = method.value === 'hours'));
+    const shared = out.reduce((s, p) => s + p.share, 0);
+    $('total').textContent = shared ? `${money(shared)} shared out` : 'Add hours to see the split';
+    $('note').textContent = shared ? 'Matches the pool to the cent.' : '';
+  };
+  [['Ana', '6.5', '10'], ['Ben', '6', '10'], ['Cleo', '7', '10'], ['Dev', '5', '5']].forEach((p) => row(...(p as [string, string, string])));
+  $('tip-form').addEventListener('input', draw);
+  $('add').addEventListener('click', () => { row().querySelector('input')?.focus(); draw(); });
+  $('copy').addEventListener('click', async () => {
+    const text = splitTips(+pool.value || 0, read(), method.value as 'both').map((p) => `${p.name || 'No name'}\t${p.hours}\t${money(p.share)}`).join('\n');
+    try { await navigator.clipboard.writeText(text); $('note').textContent = 'Copied. Paste it into a sheet or a message.'; } catch { $('note').textContent = 'Your browser blocked copying. Select the table instead.'; }
+  });
+  draw();
+</script>

@@ -1,0 +1,78 @@
+---
+import Product from '../../layouts/Product.astro';
+const product = {
+  name: 'Landlord Year Workbook',
+  line: 'Rent, late payers and expenses, already sorted into the lines on Schedule E.',
+  price: 15,
+  href: 'https://growingember.gumroad.com/l/landlord-year-workbook',
+  shots: [
+    { src: '/free/prorated-rent-1.png', alt: 'Who paid page: rent for each unit and month, with short and missing payments marked' },
+    { src: '/free/prorated-rent-2.png', alt: 'Schedule E page: yearly totals for each property in the order of the tax form' },
+  ],
+};
+---
+<Product
+  title="Prorated Rent Calculator: Move-In or Move-Out"
+  description="Free prorated rent calculator. Enter the rent and the date to see what's owed for part of a month, worked out three ways."
+  heading="Prorated rent calculator"
+  under="See what’s owed for part of a month, worked out three ways."
+  product={product}
+>
+  <form slot="tool" id="rent-form" onsubmit="return false">
+    <div class="field"><label for="rent">Monthly rent ($)</label><input id="rent" type="number" inputmode="decimal" min="0" step="0.01" value="1800" /></div>
+    <div class="fields">
+      <div class="field"><label for="move">Moving</label><select id="move"><option value="in">In</option><option value="out">Out</option></select></div>
+      <div class="field"><label for="date">On this date</label><input id="date" type="date" value="2027-03-15" /></div>
+    </div>
+    <div class="result" aria-live="polite"><strong id="owed"></strong><span id="why"></span></div>
+    <table>
+      <thead><tr><th scope="col">Other ways to count</th><th scope="col">Rent for one day</th><th scope="col">Owed</th></tr></thead>
+      <tbody>
+        <tr><td>Every month has 30 days</td><td id="d30"></td><td id="a30"></td></tr>
+        <tr><td>Yearly rent ÷ 365</td><td id="d365"></td><td id="a365"></td></tr>
+      </tbody>
+    </table>
+  </form>
+
+  <h2>How it’s worked out</h2>
+  <p>Divide the rent by the days in that month, then multiply by the days the tenant has the place. The move-in day and the move-out day both count.</p>
+  <p>For $1,800 rent and a March 15 move-in: $1,800 ÷ 31 is $58.06 a day. March 15 to 31 is 17 days, so the tenant owes $987.10.</p>
+  <h2>Which way should I use?</h2>
+  <p>Use the one written in the lease. If the lease doesn’t say, the days in the actual month is the easiest to explain, because the two parts of a month add up to one full rent. Agree on it in writing before the move. Your state may have its own rule, so check first.</p>
+  <table>
+    <thead><tr><th scope="col">$1,800 rent, moving in on</th><th scope="col">Actual days</th><th scope="col">30 days</th><th scope="col">÷ 365</th></tr></thead>
+    <tbody>
+      <tr><td>February 15, 2027</td><td>$900.00</td><td>$840.00</td><td>$828.49</td></tr>
+      <tr><td>March 15, 2027</td><td>$987.10</td><td>$1,020.00</td><td>$1,006.03</td></tr>
+      <tr><td>April 15, 2027</td><td>$960.00</td><td>$960.00</td><td>$946.85</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What the workbook adds</h2>
+  <ul>
+    <li>Shows who paid, who paid part and who still owes, month by month</li>
+    <li>Sorts each expense onto its 2026 Schedule E line, including the new 13a and 13b</li>
+    <li>Splits one bill, like insurance, evenly across all your properties</li>
+    <li>Works out straight-line depreciation, and the IRS mileage rate for the date of each trip</li>
+    <li>Keeps deposits out of your income total</li>
+  </ul>
+  <p>It holds 8 properties and 20 units. Set the year to 2026 for the taxes you file now, or 2027 to start fresh.</p>
+  <h2>What it won’t do</h2>
+  <p>It doesn’t file your taxes, connect to your bank or collect rent. It adds up what you type, and it isn’t tax advice.</p>
+</Product>
+
+<script>
+  import { proratedRent, money } from '../../lib/calculators';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const draw = () => {
+    const rent = Math.max(0, +$<HTMLInputElement>('rent').value || 0), date = $<HTMLInputElement>('date').value, move = $<HTMLSelectElement>('move').value as 'in' | 'out';
+    if (!date) { $('owed').textContent = 'Pick a date'; $('why').textContent = ''; return; }
+    const r = proratedRent(rent, date, move);
+    $('owed').textContent = `${money(r.actual.amount)} owed`;
+    $('why').textContent = `${r.days} of ${r.inMonth} days, at ${money(r.actual.daily)} a day.`;
+    $('d30').textContent = money(r.thirty.daily); $('a30').textContent = money(r.thirty.amount);
+    $('d365').textContent = money(r.year.daily); $('a365').textContent = money(r.year.amount);
+  };
+  $('rent-form').addEventListener('input', draw);
+  draw();
+</script>

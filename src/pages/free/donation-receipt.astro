@@ -1,0 +1,103 @@
+---
+import Product from '../../layouts/Product.astro';
+const product = {
+  name: 'Donation Statement Workbook',
+  line: 'Log gifts once, then print a year-end statement for every donor in one go.',
+  price: 15,
+  href: 'https://growingember.gumroad.com/l/donation-statement-workbook',
+  shots: [
+    { src: '/free/donation-1.png', alt: 'A finished year-end statement for one donor, with each gift and the total' },
+    { src: '/free/donation-2.png', alt: 'Summary page: totals for each donor and how many statements to print' },
+  ],
+};
+---
+<Product
+  title="Donation Receipt Maker for Nonprofits and Churches"
+  description="Free donation receipt maker. Fill in the gift and get a receipt with the wording the IRS asks for. Print it or copy it."
+  heading="Donation receipt maker"
+  under="Fill in the gift. Print or copy a receipt with the wording the IRS asks for."
+  product={product}
+>
+  <form slot="tool" id="receipt-form" onsubmit="return false">
+    <div class="fields">
+      <div class="field"><label for="org">Your organization</label><input id="org" value="Riverbend Community Pantry" /></div>
+      <div class="field"><label for="ein">EIN (optional)</label><input id="ein" /></div>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="donor">Donor</label><input id="donor" value="Lena Ortiz" /></div>
+      <div class="field"><label for="date">Date of the gift</label><input id="date" type="date" value="2026-12-28" /></div>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="kind">They gave</label><select id="kind"><option value="money">Money</option><option value="item">Something else</option></select></div>
+      <div class="field" data-show="money"><label for="amount">Amount ($)</label><input id="amount" type="number" inputmode="decimal" min="0" step="0.01" value="300" /></div>
+      <div class="field" data-show="item" hidden><label for="item">What it was</label><input id="item" placeholder="6 cases of canned beans" /></div>
+    </div>
+    <div class="field"><label for="back">In return, they got</label><select id="back"><option value="nothing">Nothing</option><option value="religious">Only religious benefits, like worship services</option><option value="something">Something worth money, like a dinner</option></select></div>
+    <div class="fields" data-show="something" hidden>
+      <div class="field"><label for="what">What they got</label><input id="what" placeholder="Gala dinner" /></div>
+      <div class="field"><label for="worth">What it was worth ($)</label><input id="worth" type="number" inputmode="decimal" min="0" step="0.01" /></div>
+    </div>
+    <div class="field"><label for="signer">Signed by</label><input id="signer" value="Rosa Vale, Treasurer" /></div>
+    <div class="result"><div id="receipt"></div></div>
+    <p><button type="button" class="btn" id="print">Print the receipt</button> <button type="button" class="btn" id="copy">Copy the words</button> <span id="said" role="status"></span></p>
+    <p>What you type stays in your browser. Nothing is sent or saved.</p>
+  </form>
+
+  <h2>What a receipt has to say</h2>
+  <p>A donor needs a written receipt to deduct any single gift of $250 or more. The IRS asks for:</p>
+  <ul>
+    <li>Your organization’s name</li>
+    <li>The amount, if it was money</li>
+    <li>A description, if it wasn’t. Leave out what it’s worth, because that’s for the donor to decide.</li>
+    <li>A line that says they got nothing in return, or what they got and your honest estimate of its value</li>
+    <li>If the only thing they got was religious, a line that says so</li>
+  </ul>
+  <p>Source: <a href="https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments">IRS, Charitable contributions: Written acknowledgments</a></p>
+  <h2>When to send it</h2>
+  <p>Before the donor files their taxes. Many groups send one statement in January that covers the whole year.</p>
+
+  <h2>Sending more than a few?</h2>
+  <p>The workbook makes the January statements from one list of gifts.</p>
+  <ul>
+    <li>Up to 100 donors and 2,000 gifts a year</li>
+    <li>One page for each donor, all printed or saved as a PDF together</li>
+    <li>Marks who gave $250 or more at once, so you know who can’t be missed</li>
+    <li>Handles items, dinners and religious benefits with the right line on each statement</li>
+  </ul>
+  <h2>What it won’t do</h2>
+  <p>It doesn’t email donors or take payments. It isn’t legal or tax advice.</p>
+</Product>
+
+<style is:global>
+  #receipt p { margin: 0 0 0.6rem; }
+  @media print {
+    html:has(#receipt), body:has(#receipt) { height: 100%; overflow: hidden; background: #fff; }
+    body:has(#receipt) * { visibility: hidden; }
+    body:has(#receipt) #receipt, body:has(#receipt) #receipt * { visibility: visible; color: #000; }
+    body:has(#receipt) #receipt { position: absolute; inset: 0; padding: 0.5in; font-size: 12pt; background: #fff; }
+  }
+</style>
+
+<script>
+  import { money } from '../../lib/calculators';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const val = (id: string) => ($(id) as HTMLInputElement).value.trim();
+  const lines = () => {
+    const day = val('date') ? new Date(`${val('date')}T00:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : '[date]';
+    const gave = val('kind') === 'money' ? `your gift of ${money(+val('amount') || 0)}` : `your gift of ${val('item') || '[describe the item]'}`;
+    const back = { nothing: 'No goods or services were provided in exchange for this gift.', religious: 'The only benefits provided in exchange for this gift were intangible religious benefits.', something: `In exchange for this gift, you received ${val('what') || '[what they got]'}, which we estimate was worth ${money(+val('worth') || 0)}.` }[val('back')]!;
+    return [[val('org') || '[organization]', val('ein') && `EIN ${val('ein')}`].filter(Boolean).join(', '), `Dear ${val('donor') || '[donor]'},`, `Thank you for ${gave}, received on ${day}.`, back, 'Please keep this receipt with your tax records.', val('signer')].filter(Boolean);
+  };
+  const draw = () => {
+    const on = [val('kind'), val('back')];
+    document.querySelectorAll<HTMLElement>('[data-show]').forEach((e) => (e.hidden = !on.includes(e.dataset.show!)));
+    $('receipt').replaceChildren(...lines().map((t) => Object.assign(document.createElement('p'), { textContent: t })));
+    $('said').textContent = '';
+  };
+  $('receipt-form').addEventListener('input', draw);
+  $('print').addEventListener('click', () => window.print());
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(lines().join('\n\n')); $('said').textContent = 'Copied'; } catch { $('said').textContent = 'Your browser blocked copying. Select the words instead.'; }
+  });
+  draw();
+</script>

@@ -1,0 +1,78 @@
+---
+import Product from '../../layouts/Product.astro';
+const product = {
+  name: 'Home Bakery Pricing Workbook',
+  line: 'Type what you paid for butter once. Every recipe and price updates.',
+  price: 12,
+  href: 'https://growingember.gumroad.com/l/home-bakery-pricing-workbook',
+  shots: [
+    { src: '/free/cake-price-1.png', alt: 'Price list page: what each recipe costs, what to charge and the profit' },
+    { src: '/free/cake-price-2.png', alt: 'Recipe lines page: ingredients in cups and grams, each with its cost' },
+  ],
+};
+---
+<Product
+  title="Cake Price Calculator: What to Charge for a Cake"
+  description="Free cake pricing calculator. Add ingredients, your time, overhead and profit, and see what to charge for the cake and each slice."
+  heading="Cake price calculator"
+  under="Find a price that pays for the ingredients and for you."
+  product={product}
+>
+  <form slot="tool" id="cake-form" onsubmit="return false">
+    <div class="fields">
+      <div class="field"><label for="ingredients">Ingredients ($)</label><input id="ingredients" type="number" inputmode="decimal" min="0" step="0.01" value="10.90" /></div>
+      <div class="field"><label for="packaging">Box and board ($)</label><input id="packaging" type="number" inputmode="decimal" min="0" step="0.01" value="1.60" /></div>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="hours">Your hours</label><input id="hours" type="number" inputmode="decimal" min="0" step="0.25" value="2.5" /></div>
+      <div class="field"><label for="pay">Your pay an hour ($)</label><input id="pay" type="number" inputmode="decimal" min="0" step="1" value="20" /></div>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="overhead">Overhead (%)</label><input id="overhead" type="number" inputmode="decimal" min="0" step="1" value="10" /></div>
+      <div class="field"><label for="profit">Profit (%)</label><input id="profit" type="number" inputmode="decimal" min="0" max="90" step="1" value="20" /></div>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="cardFee">Card fee (%)</label><input id="cardFee" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3" /></div>
+      <div class="field"><label for="servings">Servings</label><input id="servings" type="number" inputmode="numeric" min="1" step="1" value="12" /></div>
+    </div>
+    <div class="result" aria-live="polite"><strong id="price"></strong><span id="parts"></span></div>
+  </form>
+
+  <h2>How the price is worked out</h2>
+  <ol>
+    <li>Add ingredients, packaging and your time: $10.90 + $1.60 + $50.00 = $62.50.</li>
+    <li>Add overhead for power, soap and wear on your mixer. At 10%, that’s $6.25, so the cake costs you $68.75.</li>
+    <li>Divide by the share you have left after profit and the card fee: $68.75 ÷ 0.77 = $89.29.</li>
+  </ol>
+  <p>Round it up to $90 and that’s $7.50 for each of 12 slices.</p>
+  <h2>Why divide, and not add 20%?</h2>
+  <p>Adding 20% to $68.75 gives $82.50. Take out the card fee and your cost, and about $11.28 is left, which is under 14% of the price. Dividing keeps the full 20%.</p>
+  <h2>What should I pay myself?</h2>
+  <p>Start with what you’d pay someone else to do the same work. If the price then looks too high for your area, change the design or the size before you cut your own pay.</p>
+  <h2>What counts as overhead?</h2>
+  <p>Anything you use up but can’t pin on one cake: power, gas, water, soap, parchment, wear on your tools, and your permit. The 10% here is a starting guess. To find your own, add up a month of those costs and divide by what you spent that month on ingredients, packaging and your time.</p>
+
+  <h2>What the workbook adds</h2>
+  <ul>
+    <li>Turns a $4.49 bag of flour into the cost of 2 cups</li>
+    <li>Prices up to 25 recipes at once, in cups or grams</li>
+    <li>Prints a clean quote with a deposit, without showing your costs</li>
+    <li>Logs orders, so you can see the month’s real profit</li>
+  </ul>
+  <h2>What it won’t do</h2>
+  <p>It can’t tell you what bakers near you charge. Check a few before you send a quote.</p>
+</Product>
+
+<script>
+  import { cakePrice, money } from '../../lib/calculators';
+  const ids = ['ingredients', 'packaging', 'hours', 'pay', 'overhead', 'profit', 'cardFee', 'servings'] as const;
+  const form = document.getElementById('cake-form')!, price = document.getElementById('price')!, parts = document.getElementById('parts')!;
+  const draw = () => {
+    const v = Object.fromEntries(ids.map((id) => [id, Math.max(0, +(document.getElementById(id) as HTMLInputElement).value || 0)])) as Record<(typeof ids)[number], number>;
+    const r = cakePrice(v);
+    price.textContent = r ? `Charge ${money(r.price)}` : 'Profit and the card fee add up to 100% or more';
+    parts.textContent = r ? `${v.servings ? `${money(r.perServing)} a serving. ` : ''}It costs you ${money(r.cost)}, the card fee is ${money(r.fee)}, and ${money(r.profit)} is profit.` : 'Lower one of them.';
+  };
+  form.addEventListener('input', draw);
+  draw();
+</script>
