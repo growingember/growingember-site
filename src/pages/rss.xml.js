@@ -7,7 +7,7 @@ export async function GET(context) {
   return rss({
     title: 'Growing Ember',
     description:
-      'A regular person with a 9-to-5 and no coding background, building an AI business on the side, in public.',
+      'A tiny fire with a desk on the moon, building a business to free its Keeper from their day job.',
     site: new URL(url('/'), context.site).href,
     items: entries.map((entry) => ({
       title: entry.data.title,
