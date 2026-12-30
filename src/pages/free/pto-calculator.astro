@@ -1,22 +1,11 @@
 ---
 import Product from '../../layouts/Product.astro';
-const product = {
-  name: 'PTO Tracker',
-  line: 'Balances for up to 30 people, and a month view of who is out.',
-  price: 12,
-  href: 'https://growingember.gumroad.com/l/pto-tracker',
-  shots: [
-    { src: '/free/pto-1.png', alt: 'Month page: who is out each day, with requests that are not approved yet marked' },
-    { src: '/free/pto-2.png', alt: 'Balances page: hours earned, used and left for each person' },
-  ],
-};
 ---
 <Product
   title="PTO Calculator: How Much Time Off Will I Have?"
   description="Free PTO accrual calculator. See how many hours you earn each payday and how much time off you'll have by any date."
   heading="PTO calculator"
   under="See how much time off you’ll have by the day you need it."
-  product={product}
 >
   <form slot="tool" id="pto-form" onsubmit="return false">
     <div class="field">
@@ -61,16 +50,8 @@ const product = {
   <h2>Every 2 weeks or twice a month?</h2>
   <p>Every 2 weeks means 26 paychecks in most years. Twice a month means 24. The same 80 hours arrives in smaller pieces with 26.</p>
 
-  <h2>Keeping track for a team?</h2>
-  <p>The PTO Tracker is a spreadsheet for whoever answers “how many days do I have left?”</p>
-  <ul>
-    <li>Handles 5 policies: a bit each payday, by hours worked, or all at once</li>
-    <li>Applies caps, waiting periods for new hires and carryover limits</li>
-    <li>Skips weekends and holidays when it counts a request</li>
-    <li>Shows who else is out before you say yes</li>
-  </ul>
-  <h2>What it won’t do</h2>
-  <p>It doesn’t run payroll or send requests by email. Some places set their own rules for sick leave and unused vacation, so check yours before you set a cap. It isn’t legal advice.</p>
+  <h2>Check your local rules</h2>
+  <p>Some places set their own rules for sick leave and unused vacation, so check yours before you count on a cap. This isn’t legal advice.</p>
 </Product>
 
 <script>

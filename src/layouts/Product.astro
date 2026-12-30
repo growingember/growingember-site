@@ -1,21 +1,30 @@
 ---
 // PLACEHOLDER so the calculator pages build. The redesign thread owns this file: keep the props and slots, replace the look.
 import Base from './Base.astro';
+import ToolList from '../components/ToolList.astro';
+import { freeTools } from '../data/free-tools.js';
+import { url } from '../lib/url';
 interface Shot { src: string; alt: string }
-interface Props { title: string; description: string; heading: string; under: string; product: { name: string; line: string; price: number; href: string; shots: Shot[] } }
-const { title, description, heading, under, product } = Astro.props;
+// A price of 0 means free, or pay what you like. Pages without a product show the tool alone.
+interface Props { title: string; description: string; heading: string; under: string; share?: string; shareAlt?: string; product?: { name: string; line: string; price: number; href: string; shots: Shot[] } }
+const { title, description, heading, under, share, shareAlt, product } = Astro.props;
+const others = freeTools.map((t) => ({ ...t, url: url(t.path) })).filter((t) => t.url !== Astro.url.pathname);
 ---
-<Base title={heading} searchTitle={title} description={description} heading={heading} under={under} signup={false}>
+<Base title={heading} searchTitle={title} description={description} heading={heading} under={under} share={share} shareAlt={shareAlt} signup={!product}>
   <div class="prose">
     <section class="tool"><slot name="tool" /></section>
-    <section class="buy">
-      <h3>{product.name}</h3>
-      <p>{product.line}</p>
-      <a class="btn" href={product.href}>Get it for ${product.price}</a>
-    </section>
-    {product.shots.map((s) => <p><img src={s.src} alt={s.alt} loading="lazy" /></p>)}
+    {product && (
+      <section class="buy">
+        <h3>{product.name}</h3>
+        <p>{product.line}</p>
+        <a class="btn" href={product.href}>{product.price ? `Get it for $${product.price}` : 'Get it free'}</a>
+      </section>
+    )}
+    {product?.shots.map((s) => <p><img src={s.src} alt={s.alt} loading="lazy" /></p>)}
     <slot />
+    <h2>More free tools</h2>
   </div>
+  <ToolList tools={others} />
 </Base>
 <style is:global>
   .tool [hidden] { display: none !important; }

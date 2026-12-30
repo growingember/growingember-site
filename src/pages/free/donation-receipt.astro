@@ -17,6 +17,8 @@ const product = {
   heading="Donation receipt maker"
   under="Fill in the gift. Print or copy a receipt with the wording the IRS asks for."
   product={product}
+  share="/share/products/donation-statement.jpg"
+  shareAlt="An old etching of people receiving alms at a door, next to a printed donation statement"
 >
   <form slot="tool" id="receipt-form" onsubmit="return false">
     <div class="fields">
@@ -53,13 +55,22 @@ const product = {
     <li>If the only thing they got was religious, a line that says so</li>
   </ul>
   <p>Source: <a href="https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments">IRS, Charitable contributions: Written acknowledgments</a></p>
+  <h2>Wording you can copy</h2>
+  <p>For money, when the donor got nothing back:</p>
+  <blockquote><p>Thank you for your gift of $300.00, received on December 28, 2026. No goods or services were provided in exchange for this gift.</p></blockquote>
+  <p>For money, when they got a dinner:</p>
+  <blockquote><p>Thank you for your gift of $240.00, received on September 26, 2026. In exchange for this gift, you received a gala dinner, which we estimate was worth $90.00. The amount you can deduct is limited to what you gave above that value.</p></blockquote>
+  <p>For things, not money:</p>
+  <blockquote><p>Thank you for your gift of 6 cases of canned beans, received on November 14, 2026. No goods or services were provided in exchange for this gift.</p></blockquote>
+  <h2>When they gave more than $75 and got something back</h2>
+  <p>You have to tell them in writing, even if they don’t ask. Say that they can only deduct what they gave above the value of what they got, and give your honest estimate of that value. Source: <a href="https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-quid-pro-quo-contributions">IRS, Quid pro quo contributions</a></p>
   <h2>When to send it</h2>
   <p>Before the donor files their taxes. Many groups send one statement in January that covers the whole year.</p>
 
   <h2>Sending more than a few?</h2>
   <p>The workbook makes the January statements from one list of gifts.</p>
   <ul>
-    <li>Up to 100 donors and 2,000 gifts a year</li>
+    <li>Up to 250 donors and 5,000 gifts a year</li>
     <li>One page for each donor, all printed or saved as a PDF together</li>
     <li>Marks who gave $250 or more at once, so you know who can’t be missed</li>
     <li>Handles items, dinners and religious benefits with the right line on each statement</li>
@@ -85,7 +96,7 @@ const product = {
   const lines = () => {
     const day = val('date') ? new Date(`${val('date')}T00:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : '[date]';
     const gave = val('kind') === 'money' ? `your gift of ${money(+val('amount') || 0)}` : `your gift of ${val('item') || '[describe the item]'}`;
-    const back = { nothing: 'No goods or services were provided in exchange for this gift.', religious: 'The only benefits provided in exchange for this gift were intangible religious benefits.', something: `In exchange for this gift, you received ${val('what') || '[what they got]'}, which we estimate was worth ${money(+val('worth') || 0)}.` }[val('back')]!;
+    const back = { nothing: 'No goods or services were provided in exchange for this gift.', religious: 'The only benefits provided in exchange for this gift were intangible religious benefits.', something: `In exchange for this gift, you received ${val('what') || '[what they got]'}, which we estimate was worth ${money(+val('worth') || 0)}. The amount you can deduct is limited to what you gave above that value.` }[val('back')]!;
     return [[val('org') || '[organization]', val('ein') && `EIN ${val('ein')}`].filter(Boolean).join(', '), `Dear ${val('donor') || '[donor]'},`, `Thank you for ${gave}, received on ${day}.`, back, 'Please keep this receipt with your tax records.', val('signer')].filter(Boolean);
   };
   const draw = () => {

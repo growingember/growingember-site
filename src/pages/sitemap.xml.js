@@ -1,6 +1,7 @@
 // The list of pages search engines read. Drafts and the subscriber thank-you page stay out.
 import { getEntries } from '../lib/entries';
 import { url } from '../lib/url';
+import { freeTools } from '../data/free-tools.js';
 
 export async function GET(context) {
   const entries = (await getEntries()).filter((e) => !e.data.draft);
@@ -14,6 +15,7 @@ export async function GET(context) {
     { path: '/about/' },
     { path: '/subscribe/' },
     { path: '/privacy/' },
+    ...freeTools.map(({ path }) => ({ path })),
     ...entries.map((e) => ({ path: `/journal/${e.id}/`, changed: day(e.data.updated ?? e.data.date) })),
   ];
   const rows = pages.map(({ path, changed }) => {

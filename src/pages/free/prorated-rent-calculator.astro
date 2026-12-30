@@ -3,7 +3,7 @@ import Product from '../../layouts/Product.astro';
 const product = {
   name: 'Landlord Year Workbook',
   line: 'Rent, late payers and expenses, already sorted into the lines on Schedule E.',
-  price: 15,
+  price: 0,
   href: 'https://growingember.gumroad.com/l/landlord-year-workbook',
   shots: [
     { src: '/free/prorated-rent-1.png', alt: 'Who paid page: rent for each unit and month, with short and missing payments marked' },
@@ -17,6 +17,8 @@ const product = {
   heading="Prorated rent calculator"
   under="See what’s owed for part of a month, worked out three ways."
   product={product}
+  share="/share/products/landlord-year.jpg"
+  shareAlt="A small wooden model house next to a page of yearly rent totals"
 >
   <form slot="tool" id="rent-form" onsubmit="return false">
     <div class="field"><label for="rent">Monthly rent ($)</label><input id="rent" type="number" inputmode="decimal" min="0" step="0.01" value="1800" /></div>

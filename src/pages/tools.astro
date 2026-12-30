@@ -2,7 +2,11 @@
 import Base from '../layouts/Base.astro';
 import ToolList from '../components/ToolList.astro';
 import { toolList } from '../data/tools';
+import { freeTools } from '../data/free-tools.js';
+import { url } from '../lib/url';
 ---
 <Base title="Tools I use" description="The tools behind Growing Ember, and what each one does.">
   <ToolList tools={toolList()} />
+  <div class="prose"><h2>Free tools I made</h2></div>
+  <ToolList tools={freeTools.map((t) => ({ ...t, url: url(t.path) }))} />
 </Base>

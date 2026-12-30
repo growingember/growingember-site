@@ -1,22 +1,11 @@
 ---
 import Product from '../../layouts/Product.astro';
-const product = {
-  name: 'Home Bakery Pricing Workbook',
-  line: 'Type what you paid for butter once. Every recipe and price updates.',
-  price: 12,
-  href: 'https://growingember.gumroad.com/l/home-bakery-pricing-workbook',
-  shots: [
-    { src: '/free/cake-price-1.png', alt: 'Price list page: what each recipe costs, what to charge and the profit' },
-    { src: '/free/cake-price-2.png', alt: 'Recipe lines page: ingredients in cups and grams, each with its cost' },
-  ],
-};
 ---
 <Product
   title="Cake Price Calculator: What to Charge for a Cake"
   description="Free cake pricing calculator. Add ingredients, your time, overhead and profit, and see what to charge for the cake and each slice."
   heading="Cake price calculator"
   under="Find a price that pays for the ingredients and for you."
-  product={product}
 >
   <form slot="tool" id="cake-form" onsubmit="return false">
     <div class="fields">
@@ -52,14 +41,7 @@ const product = {
   <h2>What counts as overhead?</h2>
   <p>Anything you use up but can’t pin on one cake: power, gas, water, soap, parchment, wear on your tools, and your permit. The 10% here is a starting guess. To find your own, add up a month of those costs and divide by what you spent that month on ingredients, packaging and your time.</p>
 
-  <h2>What the workbook adds</h2>
-  <ul>
-    <li>Turns a $4.49 bag of flour into the cost of 2 cups</li>
-    <li>Prices up to 25 recipes at once, in cups or grams</li>
-    <li>Prints a clean quote with a deposit, without showing your costs</li>
-    <li>Logs orders, so you can see the month’s real profit</li>
-  </ul>
-  <h2>What it won’t do</h2>
+  <h2>One thing it can’t do</h2>
   <p>It can’t tell you what bakers near you charge. Check a few before you send a quote.</p>
 </Product>
 

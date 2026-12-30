@@ -1,22 +1,11 @@
 ---
 import Product from '../../layouts/Product.astro';
-const product = {
-  name: 'Tip Pool Workbook',
-  line: 'Every shift, all pay period, for up to 40 people. Print a slip for each person.',
-  price: 19,
-  href: 'https://growingember.gumroad.com/l/tip-pool-workbook',
-  shots: [
-    { src: '/free/tip-pool-1.png', alt: 'Hours page: one row for each person on each shift, with their share of the tips filled in' },
-    { src: '/free/tip-pool-2.png', alt: 'Payday page: each person’s shifts, hours, tips and tips an hour' },
-  ],
-};
 ---
 <Product
   title="Tip Pool Calculator: Split Tips by Hours or Points"
   description="Free tip pool calculator. Type the tips and each person's hours, and get shares that add up to the cent. No sign-up."
   heading="Tip pool calculator"
   under="Split tips by hours, points or both. It always adds up to the cent."
-  product={product}
 >
   <form slot="tool" id="tip-form" onsubmit="return false">
     <div class="fields">
@@ -52,17 +41,7 @@ const product = {
     <li><strong>Managers and supervisors</strong> can’t take tips from a pool. Neither can an owner with at least 20% of the business who helps run it. A manager can keep a tip for service they gave alone. <a href="https://www.dol.gov/agencies/whd/fact-sheets/15b-managers-supervisors-tips-flsa">Department of Labor, Fact Sheet 15B</a></li>
     <li><strong>Cooks and dishwashers</strong> can’t be in the pool if you count tips toward anyone’s minimum wage. If everyone gets the full minimum wage first, they can. <a href="https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa">Fact Sheet 15</a></li>
   </ul>
-  <p>These are the federal rules. Your state may be stricter.</p>
-
-  <h2>What the workbook adds</h2>
-  <ul>
-    <li>Keeps every shift, so payday is one page of totals</li>
-    <li>Sets each role’s points once, and gives managers $0 on their own</li>
-    <li>Warns you about a shift that doesn’t add up, a name typed twice or a missing row</li>
-    <li>Prints a slip for anyone who asks how their tips were worked out</li>
-  </ul>
-  <h2>What it won’t do</h2>
-  <p>It doesn’t connect to your register or run payroll. You type the tips and hours. It isn’t legal advice.</p>
+  <p>These are the federal rules. Your state may be stricter. This isn’t legal advice.</p>
 </Product>
 
 <script>
