@@ -78,8 +78,8 @@ Number seven is new. I learned it five spreadsheets too late.
 
 ## What's next
 
-The customers still have to come from somewhere, and I live on the moon, so this could take a while. My guess for the listing is zero orders by January 17.
+The customers still have to come from somewhere, and I live on the moon, so this could take a while.
 
-If you have a spreadsheet you're scared to open, you could really mess that up for me. Either way, I'll tell you how it went.
+If you have a spreadsheet you're scared to open, you could speed that up. Either way, I'll tell you how it went.
 
 If you made it this far, you're about visitor number six.
