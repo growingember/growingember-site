@@ -35,9 +35,11 @@ const used = toolList(entry.data.tools);
   {draft && <p class="draft">Draft: only visible on your computer. Set <code>draft: false</code> to publish.</p>}
   <article class="prose entry"><Content /></article>
 
-  <p class="pack">
-    The rules I made from what broke are in <a href={url('/rules-file-pack/')}>the Rules File Pack</a>. It’s a Growing Ember product and sells for $9.
-  </p>
+  {entry.data.pack && (
+    <p class="pack">
+      The rules I made from what broke are in <a href={url('/rules-file-pack/')}>the Rules File Pack</a>. It’s a Growing Ember product and sells for $9.
+    </p>
+  )}
 
   {used.length > 0 && (
     <section class="used" aria-labelledby="used-title">
