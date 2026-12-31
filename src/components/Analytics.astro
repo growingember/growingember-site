@@ -1,6 +1,8 @@
 ---
 // Google Analytics: visits, and how long each page is really on screen.
 // Only runs on growingember.com, and not for browsers that ask not to be tracked.
+// It also counts three things people do: follow a link to Gumroad, start an email to us, and sign up for the newsletter.
+// Only the event and the page are sent, never what someone typed.
 // To stop counting a browser, open https://growingember.com/#dont-count-me in it once.
 import { googleAnalyticsId } from '../data/analytics';
 
@@ -29,6 +31,28 @@ const askFirst = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL
       const page = new URL(location.origin + location.pathname);
       for (const [key, value] of new URLSearchParams(location.search)) if (key.startsWith('utm_')) page.searchParams.set(key, value);
       gtag('config', id, { page_location: page.href, allow_google_signals: false, allow_ad_personalization_signals: false });
+
+      document.addEventListener('click', (e) => {
+        const link = e.target instanceof Element && e.target.closest('a[href]');
+        if (!link) return;
+        // gumroad_click: any link to Gumroad, named after the end of its address, so new products count by themselves.
+        if (/(^|\.)gumroad\.com$/.test(link.hostname)) gtag('event', 'gumroad_click', { product: link.pathname.split('/').filter(Boolean).pop() || 'store' });
+        // email_click: someone started an email to us.
+        if (link.protocol === 'mailto:') gtag('event', 'email_click');
+      }, true);
+      // newsletter_submit: the sign-up form was sent.
+      document.addEventListener('submit', (e) => {
+        if (e.target instanceof Element && e.target.closest('.kit-form')) gtag('event', 'newsletter_submit');
+      }, true);
+      // newsletter_confirmed: the link in Kit's email was followed, which opens this thank-you page. Once per browser.
+      if (location.pathname === '/rules-file/') {
+        try {
+          if (!localStorage.getItem('confirmed-counted')) {
+            localStorage.setItem('confirmed-counted', '1');
+            gtag('event', 'newsletter_confirmed');
+          }
+        } catch {}
+      }
 
       const tag = document.createElement('script');
       tag.async = true;

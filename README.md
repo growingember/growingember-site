@@ -62,6 +62,16 @@ The home page shows the newest entry by itself: Ember says its title in the spee
 
 - To show tools at the end of an entry, add `tools: [claude-code]` to the top part of that entry, using the names from that file.
 
+## What gets counted
+
+Google Analytics counts visits and three things people do. They are set up in `src/components/Analytics.astro`:
+
+- `gumroad_click`: someone followed a link to Gumroad. Every such link counts by itself, so a new product needs nothing extra.
+- `email_click`: someone clicked the email address.
+- `newsletter_submit` and `newsletter_confirmed`: someone sent the sign-up form, then followed the link in Kit's email.
+
+If you count something new, say so on the Privacy page.
+
 ## Where things are
 
 | What | File |
