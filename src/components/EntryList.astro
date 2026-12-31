@@ -10,7 +10,7 @@ const { entries } = Astro.props;
 ---
 {entries.length === 0 ? (
   <p class="empty">
-    The first entry goes up on a Monday soon. <a href={url("/subscribe/")}>Subscribe</a> to get it by email.
+    The first entry goes up soon. <a href={url("/subscribe/")}>Subscribe</a> to get it by email.
   </p>
 ) : (
   <ol class="entries">
